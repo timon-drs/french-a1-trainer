@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Français A1 – Inspire 1 | Outil d'apprentissage</title>
+<title>Français A1 Trainer</title>
 <style>
   :root {
     --yellow: #f5a623;
@@ -326,13 +326,36 @@
   .lesson-row .num { color: var(--yellow); font-weight: 700; min-width: 32px; }
   .lesson-row .title { flex: 1; }
   .lesson-row .topics { color: var(--muted); font-size: 0.8rem; }
+
+  /* ── Phones (used in class on mobile) ── */
+  @media (max-width: 700px) {
+    header { position: static; padding: 12px 16px; flex-wrap: wrap; gap: 6px 12px; }
+    .logo { font-size: 1.25rem; white-space: nowrap; }
+    header .tagline { display: none; }
+    .progress-badge { font-size: 0.72rem; white-space: nowrap; }
+    nav { top: 0; padding: 8px 12px 0; }
+    nav button { padding: 9px 12px; font-size: 0.88rem; }
+    main { padding: 16px 12px; }
+    .card, .phon-card, .unit-card { padding: 14px; overflow-x: auto; }
+    .verb-table, .pronoun-table { font-size: 0.84rem; }
+    .verb-table th, .verb-table td { padding: 7px 8px; }
+    .pronoun-table td, .pronoun-table th { padding: 6px 8px; }
+    .lessons-list { padding-left: 0; }
+    .lesson-row { flex-wrap: wrap; gap: 2px 10px; }
+    .lesson-row .topics { flex-basis: 100%; padding-left: 42px; }
+    .unit-header { flex-wrap: wrap; }
+    .phrase-row { grid-template-columns: 1fr; gap: 2px; }
+    .dialogue-line { flex-wrap: wrap; }
+    .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .vocab-controls { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">inspire<span>1</span></div>
-  <span style="color:var(--muted); font-size:0.9rem;">Méthode de français · A1</span>
+  <div class="logo">Français A1 <span>Trainer</span></div>
+  <span class="tagline" style="color:var(--muted); font-size:0.9rem;">Verbes · vocabulaire · grammaire</span>
   <div class="progress-badge">Leçon 1–14 · Unité 1–4</div>
 </header>
 
@@ -351,7 +374,7 @@
 ════════════════════════════════════════════════ -->
 <div id="tab-overview" class="tab-content active">
   <div class="section-title">Vue d'ensemble du cours</div>
-  <div class="section-sub">Inspire 1 · A1 — 4 unités complétées (Leçons 1–14)</div>
+  <div class="section-sub">Niveau A1 — 4 unités (leçons 1–14)</div>
 
   <!-- Unit 1 -->
   <div class="unit-card">
@@ -841,7 +864,8 @@
         <tr><td>Déjà en -s/-x/-z → invariable</td><td>un bras</td><td class="highlight">des bras</td></tr>
         <tr><td>-eau → -eaux</td><td>un chapeau</td><td class="highlight">des chapeaux</td></tr>
         <tr><td>-al → -aux</td><td>un animal</td><td class="highlight">des animaux</td></tr>
-        <tr><td>-ou → -ous (plupart)</td><td>un genou</td><td class="highlight">des genoux</td></tr>
+        <tr><td>-ou → -ous (plupart)</td><td>un trou</td><td class="highlight">des trous</td></tr>
+        <tr><td>Exceptions -ou → -oux</td><td>un genou, un bijou</td><td class="highlight">des genoux, des bijoux</td></tr>
       </table>
     </div>
     <div class="card">
@@ -1183,7 +1207,7 @@
     <div class="phon-title">Le rythme &amp; les syllabes <span class="chip chip-yellow">Leçon 4</span></div>
     <p style="font-size:0.88rem; margin-bottom:10px; color:var(--muted)">En français, toutes les syllabes sont presque égales en durée. L'accent tombe toujours sur la <strong>dernière syllabe</strong> du groupe.</p>
     <div style="font-size:0.92rem; line-height:2">
-      <div>bo-jour → bon-<strong>JOUR</strong></div>
+      <div>bon-jour → bon-<strong>JOUR</strong></div>
       <div>je-m'ap-pelle → je-m'ap-<strong>PELLE</strong></div>
       <div>je-suis-é-tu-diant → je-suis-é-tu-di-<strong>ANT</strong></div>
     </div>
@@ -1525,6 +1549,14 @@ function hideAll() {
 
 // Initial render
 renderVocab(vocabData);
+
+// Direct links to a tab, e.g. index.html#grammar (handy to share in class)
+function openTabFromHash() {
+  const name = location.hash.slice(1);
+  if (document.getElementById('tab-' + name)) switchTab(name);
+}
+window.addEventListener('hashchange', openTabFromHash);
+openTabFromHash();
 </script>
 
 </body>
