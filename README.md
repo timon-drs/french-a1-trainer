@@ -1,31 +1,47 @@
-# Français A1 Trainer
+# French Verb Trainer (A1)
 
-A study tool for beginner French (CEFR level A1) that runs in the browser, on a laptop or a phone. It gathers verb conjugations, vocabulary, grammar rules, everyday phrases and pronunciation in one place, structured along the lessons of the A1 course I took at RWTH Aachen.
+A browser-based trainer for the 33 French verbs of a beginner course (CEFR A1). The tool generates German sentences, you translate them into French, and it checks your answer. It covers the present tense, passé composé, futur proche and the imperative, each also in the negative. The interface is in German, because it was built for German-speaking students.
 
 **Live demo:** https://timon-drs.github.io/french-a1-trainer/
 
-![Grammar tab with verb conjugations](docs/grammar.png)
+![Sentence training: a German sentence to translate, checked answer](docs/sentence-training.png)
 
 ## The problem
 
-In a beginner course the material is spread over the textbook, handouts and your own notes. Before a test or a speaking exercise you need one quick place to check a conjugation, look up a word or practise a dialogue, often on your phone during class.
+Conjugation tables are easy to read and hard to produce. In a test you have to build the whole sentence yourself: choose the auxiliary (avoir or être), agree the participle, place *ne … pas* correctly, and get the elision (*je n'ai pas*) and the accents right. Printed exercises run out quickly and give no immediate feedback.
 
 ## Features
 
-- **Verb conjugation**: present-tense tables for être, avoir, s'appeler, aller, pouvoir, vouloir, faire, venir and regular -er verbs, with example sentences
-- **Vocabulary**: 169 French–German flashcards in 12 topics (greetings, family, places, directions, numbers …). Tap a card to reveal the translation, filter by topic or search in both languages
-- **Grammar**: articles, pronouns, possessives, adjective agreement, plurals, the three question types, negation, prepositions of place and with countries, the imperative and telling the time
-- **Speaking**: short model dialogues and useful phrases for introducing yourself, talking about likes, asking for directions and making plans
-- **Pronunciation**: intonation, rhythm, silent final letters and liaison, [y] vs [u], vowel combinations and the French alphabet
-- **Works on phones**: responsive layout, and direct links to a section (for example `#vocab` or `#grammar`) to share in class
+- **Sentence training** (`#saetze`): random German sentences across the chosen tenses, persons and verb groups, with an optional share of negated sentences. The tool:
+  - accepts both *il* and *elle*, and the masculine and feminine participle;
+  - marks an answer that is right apart from the accents as "almost" instead of wrong.
+- **Table training** (`#tabelle`): fill in the full conjugation of one verb, choose the auxiliary for the passé composé, and type the participle and the imperative.
+- **Error deck** (`#fehler`): every wrong answer from the session is collected as a flash card to repeat at the end.
+- **Overview** (`#verben`): all 33 verbs, grouped into regular -er/-ir/-re verbs, -er verbs with spelling changes (*j'achète*, *nous mangeons*, *je paie*) and irregular verbs. Tap a verb to see every form, including the negation.
+- **Accent buttons** for à â é è ê ë î ï ô ù û ç, so the trainer also works on a keyboard without a French layout.
+- **Works on phones**: the layout adapts, and tables scroll inside their card.
 
-<img src="docs/mobile-vocab.png" alt="Vocabulary tab on a phone" width="300">
+![Table training with checked answers](docs/table-training.png)
 
 ## How it is built
 
-A single HTML file with plain HTML, CSS and JavaScript: no framework, no build step, no tracking. The vocabulary is a JavaScript array that is filtered and rendered on the client. Hosted on GitHub Pages.
+A single HTML file in plain HTML, CSS and JavaScript, with no framework, no build step and no tracking.
+
+- **Generated sentences:** they are not stored as fixed text. Each verb is a small data record (present-tense forms, participle, auxiliary, imperative, and matching German forms). Generators assemble the French and the German sentence from it, including:
+  - negation;
+  - reflexive pronouns;
+  - elision (*je → j'*, *ne → n'*);
+  - participle agreement after être.
+- **Answer checking:**
+  - The input is normalised: case, punctuation, apostrophe variants and hyphens are ignored.
+  - It is compared against all accepted forms. Optional endings like *allé(e)s* become regular expressions.
+  - If that fails, it is compared again without accents, so a missing accent counts as "almost" rather than wrong.
+- **Header:** a small WebGL shader draws a waving tricolour. It falls back to a static gradient when WebGL is unavailable and stays still when the system asks for reduced motion.
+- **Hosting:** GitHub Pages.
 
 Run it locally by opening `index.html` in a browser.
+
+![Verb overview](docs/overview.png)
 
 ## Background
 

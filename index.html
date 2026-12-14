@@ -1,1563 +1,782 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Français A1 Trainer</title>
+<title>Französisch-Verbtrainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --yellow: #f5a623;
-    --green: #4caf50;
-    --blue: #2196f3;
-    --red: #e53935;
-    --dark: #1a1a2e;
-    --mid: #2d2d44;
-    --card: #252540;
-    --border: #3a3a5c;
-    --text: #e8e8f0;
-    --muted: #9090b0;
-    --accent: #f5a623;
+  :root{
+    --bg:#f6f8fc; --card:#ffffff; --card2:#eef2f9; --ink:#191d26; --muted:#6d7484;
+    --gold:#24479e; --gold-deep:#1c3a86; --gold-soft:rgba(36,71,158,.10); --gold-line:rgba(36,71,158,.45);
+    --red:#cf2b3a; --red-l:rgba(207,43,58,.09);
+    --green:#2e7d4f; --green-l:rgba(46,125,79,.09);
+    --amber:#a87c1f; --amber-l:rgba(168,124,31,.10);
+    --line:#e9e3d6; --radius:22px;
+    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78); --glass-brd:rgba(255,255,255,.85);
+    --shadow-sm:0 1px 2px rgba(25,40,80,.04),0 10px 30px -14px rgba(25,40,80,.14);
+    --shadow-lg:0 2px 4px rgba(25,40,80,.05),0 18px 50px -16px rgba(25,40,80,.22);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; }
-
-  /* ── Header ── */
-  header {
-    background: var(--mid);
-    border-bottom: 2px solid var(--yellow);
-    padding: 16px 24px;
-    display: flex; align-items: center; gap: 16px;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .logo { font-size: 1.5rem; font-weight: 800; color: var(--yellow); letter-spacing: -0.5px; }
-  .logo span { color: var(--text); }
-  .progress-badge {
-    margin-left: auto;
-    background: rgba(245,166,35,0.15);
-    border: 1px solid var(--yellow);
-    color: var(--yellow);
-    padding: 4px 12px; border-radius: 20px;
-    font-size: 0.8rem; font-weight: 600;
-  }
-
-  /* ── Nav Tabs ── */
-  nav {
-    display: flex; gap: 4px;
-    padding: 16px 24px 0;
-    border-bottom: 1px solid var(--border);
-    background: var(--dark);
-    position: sticky; top: 61px; z-index: 99;
-    overflow-x: auto;
-  }
-  nav button {
-    background: none; border: none; color: var(--muted);
-    padding: 10px 20px; font-size: 0.95rem; font-weight: 600;
-    cursor: pointer; border-radius: 8px 8px 0 0;
-    border-bottom: 3px solid transparent;
-    transition: all 0.2s; white-space: nowrap;
-  }
-  nav button:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-  nav button.active { color: var(--yellow); border-bottom-color: var(--yellow); background: rgba(245,166,35,0.08); }
-  nav button .icon { margin-right: 6px; }
-
-  /* ── Main Content ── */
-  main { padding: 24px; max-width: 1100px; margin: 0 auto; }
-
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  /* ── Section Headers ── */
-  .section-title {
-    font-size: 1.4rem; font-weight: 700; margin-bottom: 4px;
-    color: var(--yellow);
-  }
-  .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-
-  /* ── Cards ── */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
-  }
-  .card-title {
-    font-size: 1rem; font-weight: 700; color: var(--yellow);
-    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
-  }
-  .card-title .badge {
-    font-size: 0.7rem; padding: 2px 8px; border-radius: 10px;
-    background: rgba(245,166,35,0.15); color: var(--yellow);
-    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
-  }
-
-  /* ── Grid ── */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 700px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  }
-
-  /* ── Vocab Section ── */
-  .vocab-filter {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
-  }
-  .vocab-filter button {
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--muted); padding: 6px 14px; border-radius: 20px;
-    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
-  }
-  .vocab-filter button:hover, .vocab-filter button.active {
-    background: var(--yellow); color: var(--dark); border-color: var(--yellow);
-    font-weight: 600;
-  }
-
-  .vocab-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 10px;
-  }
-  .vocab-item {
-    background: var(--mid);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-  }
-  .vocab-item:hover { border-color: var(--yellow); transform: translateY(-1px); }
-  .vocab-item .fr { font-weight: 700; font-size: 1rem; color: var(--text); }
-  .vocab-item .de {
-    font-size: 0.85rem; color: var(--muted); margin-top: 3px;
-    display: none;
-  }
-  .vocab-item.revealed .de { display: block; color: var(--green); }
-  .vocab-item .hint {
-    position: absolute; top: 8px; right: 10px;
-    font-size: 0.65rem; color: var(--border); text-transform: uppercase; letter-spacing: 1px;
-  }
-  .vocab-item.revealed .hint { color: var(--green); }
-
-  .vocab-controls {
-    display: flex; gap: 10px; margin-bottom: 16px; align-items: center;
-  }
-  .vocab-controls button {
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text); padding: 8px 16px; border-radius: 8px;
-    cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
-  }
-  .vocab-controls button:hover { border-color: var(--yellow); color: var(--yellow); }
-
-  /* ── Grammar Section ── */
-  .verb-table {
-    width: 100%; border-collapse: collapse; font-size: 0.9rem;
-  }
-  .verb-table th {
-    background: rgba(245,166,35,0.12);
-    color: var(--yellow); padding: 8px 12px;
-    text-align: left; font-weight: 700;
-    border-bottom: 1px solid var(--border);
-  }
-  .verb-table td {
-    padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.04);
-    vertical-align: top;
-  }
-  .verb-table tr:last-child td { border-bottom: none; }
-  .verb-table .pronoun { color: var(--muted); font-size: 0.8rem; }
-  .verb-table .form { color: var(--yellow); font-weight: 600; }
-
-  .tabs-inner {
-    display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;
-  }
-  .tabs-inner button {
-    background: var(--mid); border: 1px solid var(--border);
-    color: var(--muted); padding: 6px 14px; border-radius: 8px;
-    font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
-  }
-  .tabs-inner button.active, .tabs-inner button:hover {
-    background: rgba(245,166,35,0.1); color: var(--yellow); border-color: var(--yellow);
-  }
-
-  .rule-box {
-    background: rgba(245,166,35,0.06);
-    border-left: 3px solid var(--yellow);
-    border-radius: 0 8px 8px 0;
-    padding: 12px 16px;
-    margin-bottom: 10px;
-  }
-  .rule-box .rule-title { font-weight: 700; margin-bottom: 6px; color: var(--yellow); font-size: 0.95rem; }
-  .rule-box .rule-body { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
-  .rule-box .ex { color: var(--muted); font-style: italic; font-size: 0.85rem; margin-top: 4px; }
-
-  .pronoun-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .pronoun-table td, .pronoun-table th {
-    padding: 8px 14px; border: 1px solid var(--border); text-align: center;
-  }
-  .pronoun-table th { background: rgba(245,166,35,0.1); color: var(--yellow); }
-  .pronoun-table .highlight { color: var(--yellow); font-weight: 700; }
-
-  /* ── Speaking Section ── */
-  .phrase-category { margin-bottom: 28px; }
-  .phrase-category-title {
-    font-size: 1rem; font-weight: 700; color: var(--text);
-    margin-bottom: 12px; padding: 8px 14px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 8px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .phrase-category-title .emoji { font-size: 1.2rem; }
-  .phrase-list { display: flex; flex-direction: column; gap: 6px; }
-  .phrase-row {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 10px; padding: 10px 14px;
-    background: var(--mid); border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 0.88rem; transition: border-color 0.2s;
-  }
-  .phrase-row:hover { border-color: rgba(245,166,35,0.4); }
-  .phrase-row .fr-phrase { font-weight: 600; color: var(--text); }
-  .phrase-row .de-phrase { color: var(--muted); }
-  .dialogue-box {
-    background: var(--mid); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; margin-bottom: 12px;
-  }
-  .dialogue-title {
-    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
-    color: var(--yellow); margin-bottom: 10px; font-weight: 700;
-  }
-  .dialogue-line { display: flex; gap: 10px; margin-bottom: 6px; font-size: 0.9rem; }
-  .dialogue-line .speaker { color: var(--yellow); font-weight: 700; min-width: 28px; }
-  .dialogue-line .speech { color: var(--text); }
-  .dialogue-line .trans { color: var(--muted); font-size: 0.82rem; font-style: italic; margin-left: 4px; }
-
-  /* ── Phonetics Section ── */
-  .phon-card {
-    background: var(--mid); border: 1px solid var(--border);
-    border-radius: 12px; padding: 18px; margin-bottom: 14px;
-  }
-  .phon-title { font-size: 1rem; font-weight: 700; color: var(--yellow); margin-bottom: 10px; }
-  .phon-symbol {
-    display: inline-block;
-    background: rgba(245,166,35,0.15); color: var(--yellow);
-    font-size: 1.3rem; font-weight: 800; padding: 4px 12px;
-    border-radius: 8px; margin-right: 8px; margin-bottom: 8px;
-    font-family: monospace;
-  }
-  .phon-examples {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
-  }
-  .phon-word {
-    background: rgba(255,255,255,0.05); padding: 4px 10px;
-    border-radius: 6px; font-size: 0.88rem;
-  }
-  .phon-word .ipa { color: var(--muted); font-size: 0.78rem; margin-left: 4px; }
-  .arrow-up { color: #4caf50; font-weight: 700; }
-  .arrow-down { color: var(--red); font-weight: 700; }
-
-  /* ── Search ── */
-  .search-bar {
-    width: 100%; background: var(--mid); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 16px; color: var(--text);
-    font-size: 0.95rem; margin-bottom: 16px; outline: none;
-    transition: border-color 0.2s;
-  }
-  .search-bar:focus { border-color: var(--yellow); }
-  .search-bar::placeholder { color: var(--muted); }
-
-  /* ── Accordion ── */
-  .accordion { margin-bottom: 10px; }
-  .accordion-header {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 10px; padding: 14px 18px;
-    cursor: pointer; display: flex; align-items: center; gap: 10px;
-    font-weight: 600; font-size: 0.95rem;
-    transition: all 0.2s; user-select: none;
-  }
-  .accordion-header:hover { border-color: var(--yellow); }
-  .accordion-header .chevron { margin-left: auto; transition: transform 0.2s; }
-  .accordion-header.open .chevron { transform: rotate(180deg); }
-  .accordion-body {
-    display: none; background: rgba(255,255,255,0.02);
-    border: 1px solid var(--border); border-top: none;
-    border-radius: 0 0 10px 10px;
-    padding: 16px 18px;
-  }
-  .accordion-body.open { display: block; }
-
-  /* ── Chips ── */
-  .chip {
-    display: inline-block; padding: 3px 10px; border-radius: 12px;
-    font-size: 0.78rem; font-weight: 600; margin: 2px;
-  }
-  .chip-yellow { background: rgba(245,166,35,0.15); color: var(--yellow); }
-  .chip-green { background: rgba(76,175,80,0.15); color: var(--green); }
-  .chip-blue { background: rgba(33,150,243,0.15); color: var(--blue); }
-  .chip-red { background: rgba(229,57,53,0.15); color: var(--red); }
-
-  /* ── Overview tab ── */
-  .unit-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 18px; margin-bottom: 14px;
-  }
-  .unit-card .unit-header {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
-  }
-  .unit-badge {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: var(--yellow); color: var(--dark);
-    font-weight: 800; font-size: 1rem;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .unit-name { font-weight: 700; font-size: 1rem; }
-  .unit-status { margin-left: auto; font-size: 0.78rem; }
-  .lessons-list {
-    display: flex; flex-direction: column; gap: 6px;
-    padding-left: 48px;
-  }
-  .lesson-row {
-    display: flex; gap: 10px; align-items: center;
-    font-size: 0.88rem; padding: 6px 10px;
-    border-radius: 6px;
-  }
-  .lesson-row.done { background: rgba(76,175,80,0.08); }
-  .lesson-row.current { background: rgba(245,166,35,0.1); }
-  .lesson-row .num { color: var(--yellow); font-weight: 700; min-width: 32px; }
-  .lesson-row .title { flex: 1; }
-  .lesson-row .topics { color: var(--muted); font-size: 0.8rem; }
-
-  /* ── Phones (used in class on mobile) ── */
-  @media (max-width: 700px) {
-    header { position: static; padding: 12px 16px; flex-wrap: wrap; gap: 6px 12px; }
-    .logo { font-size: 1.25rem; white-space: nowrap; }
-    header .tagline { display: none; }
-    .progress-badge { font-size: 0.72rem; white-space: nowrap; }
-    nav { top: 0; padding: 8px 12px 0; }
-    nav button { padding: 9px 12px; font-size: 0.88rem; }
-    main { padding: 16px 12px; }
-    .card, .phon-card, .unit-card { padding: 14px; overflow-x: auto; }
-    .verb-table, .pronoun-table { font-size: 0.84rem; }
-    .verb-table th, .verb-table td { padding: 7px 8px; }
-    .pronoun-table td, .pronoun-table th { padding: 6px 8px; }
-    .lessons-list { padding-left: 0; }
-    .lesson-row { flex-wrap: wrap; gap: 2px 10px; }
-    .lesson-row .topics { flex-basis: 100%; padding-left: 42px; }
-    .unit-header { flex-wrap: wrap; }
-    .phrase-row { grid-template-columns: 1fr; gap: 2px; }
-    .dialogue-line { flex-wrap: wrap; }
-    .vocab-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-    .vocab-controls { flex-wrap: wrap; }
-  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(600px 400px at 12% 28%,rgba(207,43,58,.05),transparent 70%),
+               radial-gradient(700px 500px at 88% 72%,rgba(36,71,158,.06),transparent 70%)}
+  ::selection{background:var(--gold);color:#fff}
+  header{padding:70px 24px 56px;text-align:center;position:relative;overflow:hidden}
+  header>*{position:relative;z-index:2}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(246,248,252,0),var(--bg))}
+  #vantaCanvasHost{position:absolute;inset:0;z-index:0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  header h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;letter-spacing:-.01em}
+  header p{margin:14px auto 0;max-width:520px;color:var(--muted);font-size:.95rem}
+  nav{display:flex;gap:6px;padding:10px 24px;justify-content:center;position:sticky;top:0;z-index:5;flex-wrap:wrap;
+    background:rgba(246,248,252,.55);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);
+    border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px -18px rgba(25,40,80,.18)}
+  nav button{border:1px solid transparent;background:transparent;padding:9px 20px;border-radius:999px;cursor:pointer;font-size:.92rem;color:var(--ink);font-family:var(--sans);
+    transition:background .18s,color .18s,box-shadow .18s,transform .12s}
+  nav button:hover{background:rgba(255,255,255,.7);box-shadow:var(--shadow-sm)}
+  nav button:active{transform:scale(.97)}
+  nav button.active{background:linear-gradient(180deg,#3a63c4,#24479e);color:#fff;font-weight:600;
+    box-shadow:0 2px 10px rgba(36,71,158,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+  nav button .badge{display:inline-block;background:#fff;color:var(--gold);border-radius:999px;font-size:.72rem;font-weight:600;padding:0 7px;margin-left:6px;min-width:18px}
+  nav button:not(.active) .badge{background:var(--gold);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:26px 16px 80px}
+  .card{background:var(--glass);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+    border:1px solid var(--glass-brd);border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+  h2{font-family:var(--serif);font-weight:600;font-size:1.45rem;margin:34px 0 14px;letter-spacing:-.01em}
+  h2:first-child{margin-top:0}
+  h2 .hint{font-family:var(--sans);font-weight:400}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin:18px 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+  .vcard{border:1px solid var(--glass-brd);border-radius:16px;padding:12px 14px;background:var(--glass);
+    backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s,box-shadow .18s}
+  .vcard:hover{border-color:var(--gold-line);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .vcard:active{transform:translateY(0) scale(.99)}
+  .vcard b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600}
+  .vcard span{font-size:.82rem;color:var(--muted)}
+  .vcard i{font-size:.74rem;color:var(--gold);font-style:normal;display:block;margin-top:2px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+  th,td{border:1px solid rgba(25,40,80,.1);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:var(--gold-soft);color:var(--gold-deep);font-weight:600;font-size:.85rem;letter-spacing:.02em}
+  .neg-row td{background:rgba(255,255,255,.35);font-size:.86rem;color:var(--muted)}
+  .chip{display:inline-block;background:var(--gold-soft);color:var(--gold-deep);border:1px solid var(--gold-line);border-radius:999px;padding:3px 12px;font-size:.78rem;margin-right:6px;letter-spacing:.02em}
+  .chip.neg{background:var(--red-l);color:var(--red);border-color:rgba(207,43,58,.35)}
+  .bigde{font-family:var(--serif);font-size:1.85rem;font-weight:600;margin:16px 0;letter-spacing:-.01em}
+  input[type=text]{font-size:1rem;padding:11px 15px;border:1px solid rgba(25,40,80,.12);border-radius:13px;width:100%;
+    background:rgba(255,255,255,.75);color:var(--ink);font-family:var(--sans);outline:none;
+    box-shadow:inset 0 1px 3px rgba(25,40,80,.05);transition:border-color .18s,box-shadow .18s,background .18s}
+  input[type=text]:focus{border-color:var(--gold-line);background:#fff;box-shadow:inset 0 1px 3px rgba(25,40,80,.04),0 0 0 4px var(--gold-soft)}
+  input[type=text]::placeholder{color:#a9b0c0}
+  input.ok{border-color:var(--green);background:var(--green-l)}
+  input.acc{border-color:var(--amber);background:var(--amber-l)}
+  input.no{border-color:var(--red);background:var(--red-l)}
+  .btn{background:linear-gradient(180deg,#3a63c4,#24479e);color:#fff;border:none;border-radius:999px;padding:11px 24px;font-size:.93rem;cursor:pointer;font-weight:600;font-family:var(--sans);
+    box-shadow:0 2px 10px rgba(36,71,158,.4),inset 0 1px 0 rgba(255,255,255,.4);transition:filter .15s,transform .12s,box-shadow .18s}
+  .btn:hover{filter:brightness(1.06);box-shadow:0 4px 16px rgba(36,71,158,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+  .btn:active{transform:scale(.97)}
+  .btn.sec{background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:var(--ink);border:1px solid var(--glass-brd);font-weight:500;box-shadow:var(--shadow-sm)}
+  .btn.sec:hover{border-color:var(--gold-line);color:var(--gold-deep);filter:none;box-shadow:var(--shadow-sm)}
+  .btnrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .accents{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+  .accents button{border:1px solid var(--glass-brd);background:rgba(255,255,255,.6);color:var(--ink);border-radius:10px;padding:4px 11px;cursor:pointer;font-size:1rem;
+    box-shadow:0 1px 3px rgba(25,40,80,.08);transition:border-color .15s,transform .12s,box-shadow .15s}
+  .accents button:hover{border-color:var(--gold-line);color:var(--gold-deep);transform:translateY(-1px);box-shadow:0 3px 8px rgba(25,40,80,.12)}
+  .accents button:active{transform:translateY(0) scale(.95)}
+  .fb{margin-top:12px;padding:11px 14px;border-radius:12px;font-size:.95rem;display:none;border:1px solid transparent}
+  .fb.ok{display:block;background:var(--green-l);color:var(--green);border-color:rgba(46,125,79,.3)}
+  .fb.acc{display:block;background:var(--amber-l);color:var(--amber);border-color:rgba(168,124,31,.3)}
+  .fb.no{display:block;background:var(--red-l);color:var(--red);border-color:rgba(207,43,58,.3)}
+  .score{font-size:.85rem;color:var(--muted);margin-top:10px}
+  .opts{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;align-items:center}
+  .opts+.opts{margin-top:12px}
+  .opts b{color:var(--gold-deep);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .opts label{display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--ink)}
+  input[type=checkbox]{accent-color:var(--gold)}
+  select{font-size:.92rem;padding:9px 38px 9px 14px;border-radius:999px;border:1px solid var(--glass-brd);background:rgba(255,255,255,.7);color:var(--ink);font-family:var(--sans);
+    appearance:none;-webkit-appearance:none;cursor:pointer;outline:none;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2324479e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 15px center}
+  select:hover,select:focus{border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+  .subj{white-space:nowrap;color:var(--muted);font-size:.9rem}
+  .sol{font-size:.85rem;color:var(--green);display:block;margin-top:2px}
+  .hint{font-size:.83rem;color:var(--muted)}
+  .detail{display:none;grid-column:1/-1;background:rgba(255,255,255,.5);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    border:1px solid var(--gold-line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .detail.open{display:block}
+  .note{font-size:.85rem;color:var(--amber)}
+  /* avoir/être-Auswahl */
+  .auxpick{display:inline-flex;gap:6px;vertical-align:middle}
+  .auxpick button{border:1px solid var(--glass-brd);background:rgba(255,255,255,.65);color:var(--ink);border-radius:999px;padding:7px 18px;cursor:pointer;font-size:.92rem;font-family:var(--sans);
+    box-shadow:var(--shadow-sm);transition:all .15s}
+  .auxpick button:hover{border-color:var(--gold-line)}
+  .auxpick button:active{transform:scale(.96)}
+  .auxpick button.sel{background:linear-gradient(180deg,#3a63c4,#24479e);color:#fff;border-color:transparent;font-weight:600;
+    box-shadow:0 2px 10px rgba(36,71,158,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+  .auxpick button.ok{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600}
+  .auxpick button.no{background:var(--red-l);border-color:var(--red);color:var(--red)}
+  .pcrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .pcrow .lbl{color:var(--muted);font-size:.9rem}
+  .pcrow .in{min-width:220px;flex:1;max-width:320px}
+  /* Fehler-Kartei */
+  .ecard{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    border:1px solid var(--glass-brd);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s,box-shadow .18s}
+  .ecard:hover{border-color:var(--gold-line);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .ecard .etag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:4px}
+  .ecard .etask{font-family:var(--serif);font-size:1.1rem;font-weight:600}
+  .ecard .euser{font-size:.85rem;color:var(--red);margin-top:4px}
+  .ecard .esol{display:none;margin-top:8px;padding:8px 12px;background:var(--green-l);border:1px solid rgba(46,125,79,.3);border-radius:10px;color:var(--green);font-size:.95rem}
+  .ecard.open .esol{display:block}
+  .ecard .ehint{font-size:.78rem;color:var(--muted);margin-top:6px}
+  .ecard .erm{float:right;border:none;background:none;color:var(--muted);cursor:pointer;font-size:.8rem;padding:2px 6px}
+  .ecard .erm:hover{color:var(--red)}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:600px){ .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} th,td{padding:4px 6px;font-size:.84rem} header{padding:36px 16px 22px}
+    nav{padding:8px 10px;gap:4px} nav button{padding:8px 12px;font-size:.86rem} main{padding:18px 10px 60px} .card{padding:16px 14px}
+    .bigde{font-size:1.45rem} #tBody td input{min-width:110px} .pcrow .in{min-width:0} }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">Français A1 <span>Trainer</span></div>
-  <span class="tagline" style="color:var(--muted); font-size:0.9rem;">Verbes · vocabulaire · grammaire</span>
-  <div class="progress-badge">Leçon 1–14 · Unité 1–4</div>
+<header id="hero">
+  <div id="vantaCanvasHost"></div>
+  <div class="eyebrow">Dein Verbtrainer</div>
+  <h1>Apprendre les verbes français.</h1>
+  <p>Présent · Passé composé · Impératif · Futur proche · Verneinung — deine 33 Verben, nichts anderes.</p>
 </header>
-
-<nav id="mainNav">
-  <button class="active" onclick="switchTab('overview')" data-tab="overview"><span class="icon">📖</span>Vue d'ensemble</button>
-  <button onclick="switchTab('vocab')" data-tab="vocab"><span class="icon">📝</span>Vocabulaire</button>
-  <button onclick="switchTab('grammar')" data-tab="grammar"><span class="icon">⚙️</span>Grammaire</button>
-  <button onclick="switchTab('speaking')" data-tab="speaking"><span class="icon">💬</span>Discussion</button>
-  <button onclick="switchTab('phonetics')" data-tab="phonetics"><span class="icon">🔊</span>Phonétique</button>
+<nav>
+  <button id="tabU" class="active" onclick="showTab('u')">Übersicht</button>
+  <button id="tabQ" onclick="showTab('q')">Satz-Training</button>
+  <button id="tabT" onclick="showTab('t')">Tabellen-Training</button>
+  <button id="tabF" onclick="showTab('f')">Fehler-Kartei<span class="badge" id="errN">0</span></button>
 </nav>
-
 <main>
 
-<!-- ════════════════════════════════════════════════
-     TAB 1 — VUE D'ENSEMBLE
-════════════════════════════════════════════════ -->
-<div id="tab-overview" class="tab-content active">
-  <div class="section-title">Vue d'ensemble du cours</div>
-  <div class="section-sub">Niveau A1 — 4 unités (leçons 1–14)</div>
+<!-- ================= ÜBERSICHT ================= -->
+<section id="secU"></section>
 
-  <!-- Unit 1 -->
-  <div class="unit-card">
-    <div class="unit-header">
-      <div class="unit-badge">1</div>
-      <div>
-        <div class="unit-name">DÉCOUVREZ !</div>
-        <div style="font-size:0.82rem;color:var(--muted)">Leçons 1–3</div>
-      </div>
-      <div class="unit-status chip chip-green">✓ Terminé</div>
-    </div>
-    <div class="lessons-list">
-      <div class="lesson-row done">
-        <span class="num">L1</span>
-        <span class="title">Saluer</span>
-        <span class="topics">Bonjour/Salut/Au revoir · objets de classe · intonation</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L2</span>
-        <span class="title">Épeler et compter</span>
-        <span class="topics">Alphabet · nombres 0–99 · jours de la semaine</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L3</span>
-        <span class="title">La France et la francophonie</span>
-        <span class="topics">Symboles français · pays francophones</span>
-      </div>
+<!-- ================= SATZ-QUIZ ================= -->
+<section id="secQ" style="display:none">
+  <div class="card">
+    <div class="opts">
+      <b>Zeiten:</b>
+      <label><input type="checkbox" class="qt" value="pres" checked> Présent</label>
+      <label><input type="checkbox" class="qt" value="pc" checked> Passé composé</label>
+      <label><input type="checkbox" class="qt" value="fp" checked> Futur proche</label>
+      <label><input type="checkbox" class="qt" value="imp" checked> Impératif</label>
+      <label><input type="checkbox" id="qNeg" checked> Verneinungen</label>
+      <select id="qScope">
+        <option value="all">Alle Verben</option>
+        <option value="reg">Nur regelmäßige (+ Besonderheiten)</option>
+        <option value="irr">Nur unregelmäßige</option>
+      </select>
     </div>
   </div>
-
-  <!-- Unit 2 -->
-  <div class="unit-card">
-    <div class="unit-header">
-      <div class="unit-badge" style="background:#4caf50">2</div>
-      <div>
-        <div class="unit-name">ENTREZ EN CONTACT !</div>
-        <div style="font-size:0.82rem;color:var(--muted)">Leçons 4–7</div>
-      </div>
-      <div class="unit-status chip chip-green">✓ Terminé</div>
+  <div class="card">
+    <div id="qChips"></div>
+    <div class="bigde" id="qDe"></div>
+    <div class="hint" id="qHint"></div>
+    <input type="text" id="qIn" placeholder="Auf Französisch …" autocomplete="off" spellcheck="false">
+    <div class="accents" data-target="qIn"></div>
+    <div class="fb" id="qFb"></div>
+    <div class="btnrow">
+      <button class="btn" id="qCheck" onclick="qCheck()">Prüfen ⏎</button>
+      <button class="btn sec" onclick="qShow()">Lösung zeigen</button>
+      <button class="btn sec" onclick="qNext()">Nächster Satz →</button>
     </div>
-    <div class="lessons-list">
-      <div class="lesson-row done">
-        <span class="num">L4</span>
-        <span class="title">Se présenter</span>
-        <span class="topics">Articles définis · pronoms sujets · être · s'appeler · nationalités</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L5</span>
-        <span class="title">Informations personnelles</span>
-        <span class="topics">Adj. interrogatif quel · possessifs (1) · habiter · parler</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L6</span>
-        <span class="title">Préciser les informations</span>
-        <span class="topics">Pronoms pluriels · articles indéfinis · avoir · mois · saisons</span>
-      </div>
+    <div class="score" id="qScore"></div>
+  </div>
+</section>
+
+<!-- ================= TABELLEN-QUIZ ================= -->
+<section id="secT" style="display:none">
+  <div class="card">
+    <div class="opts">
+      <b>Verb:</b>
+      <select id="tSel" onchange="tRender()"></select>
+      <button class="btn sec" onclick="tRandom()">Zufälliges Verb</button>
+    </div>
+    <div class="opts">
+      <b>Abfragen:</b>
+      <label><input type="checkbox" class="tt" value="pres" checked onchange="tRender()"> Présent</label>
+      <label><input type="checkbox" class="tt" value="pc" checked onchange="tRender()"> Passé composé</label>
+      <label><input type="checkbox" class="tt" value="fp" onchange="tRender()"> Futur proche</label>
+      <label><input type="checkbox" class="tt" value="imp" checked onchange="tRender()"> Impératif</label>
+    </div>
+    <p class="hint" style="margin-bottom:0">Formen ohne Subjektpronomen eintragen. Bei reflexiven Verben Pronomen mitschreiben, z.&nbsp;B. <i>me couche</i>, <i>couche-toi</i>.</p>
+  </div>
+  <div id="tBody"></div>
+  <div class="card">
+    <div class="accents" data-target="last"></div>
+    <div class="btnrow">
+      <button class="btn" onclick="tCheck()">Alles prüfen</button>
+      <button class="btn sec" onclick="tSolve()">Lösungen zeigen</button>
+      <button class="btn sec" onclick="tRender()">Zurücksetzen</button>
+    </div>
+    <div class="score" id="tScore"></div>
+  </div>
+</section>
+
+<!-- ================= FEHLER-KARTEI ================= -->
+<section id="secF" style="display:none">
+  <div class="card">
+    <p style="margin:0 0 4px"><b>Deine Fehler aus dieser Lernsession.</b></p>
+    <p class="hint" style="margin:0">Falsch beantwortete Fragen aus Satz- und Tabellen-Training landen automatisch hier. Karte anklicken, um die Lösung aufzudecken.</p>
+    <div class="btnrow">
+      <button class="btn sec" onclick="errToggleAll()">Alle auf-/zudecken</button>
+      <button class="btn sec" onclick="errClear()">Kartei leeren</button>
     </div>
   </div>
-
-  <!-- Unit 3 -->
-  <div class="unit-card">
-    <div class="unit-header">
-      <div class="unit-badge" style="background:#2196f3">3</div>
-      <div>
-        <div class="unit-name">FAITES CONNAISSANCE !</div>
-        <div style="font-size:0.82rem;color:var(--muted)">Leçons 8–11</div>
-      </div>
-      <div class="unit-status chip chip-green">✓ Terminé</div>
-    </div>
-    <div class="lessons-list">
-      <div class="lesson-row done">
-        <span class="num">L8</span>
-        <span class="title">Parler de la famille</span>
-        <span class="topics">Pluriel des noms · qui · C'est/Ce sont · possessifs (2)</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L9</span>
-        <span class="title">Décrire une personne</span>
-        <span class="topics">Masculin/féminin adj. · lettres finales muettes</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L10</span>
-        <span class="title">Échanger sur ses goûts</span>
-        <span class="topics">Négation ne…pas · inversion · Moi aussi · verbes en -er</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Unit 4 -->
-  <div class="unit-card">
-    <div class="unit-header">
-      <div class="unit-badge" style="background:#9c27b0">4</div>
-      <div>
-        <div class="unit-name">ORGANISEZ UNE SORTIE</div>
-        <div style="font-size:0.82rem;color:var(--muted)">Leçons 12–15</div>
-      </div>
-      <div class="unit-status chip chip-yellow">En cours</div>
-    </div>
-    <div class="lessons-list">
-      <div class="lesson-row done">
-        <span class="num">L12</span>
-        <span class="title">S'informer sur un lieu</span>
-        <span class="topics">C'est/Il y a · adverbes de lieu · prépositions · en/à + pays</span>
-      </div>
-      <div class="lesson-row done">
-        <span class="num">L13</span>
-        <span class="title">Indiquer un chemin</span>
-        <span class="topics">Interrogation où · impératif · aller · sons [y] [u]</span>
-      </div>
-      <div class="lesson-row current">
-        <span class="num">L14</span>
-        <span class="title" style="color:var(--yellow)">Proposer une sortie ← TU ES ICI</span>
-        <span class="topics">Pronoms toniques · l'heure · pouvoir/vouloir/faire/venir</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Summary boxes -->
-  <div class="grid-3" style="margin-top:8px">
-    <div class="card">
-      <div class="card-title">⚙️ Grammaire couverte</div>
-      <div style="line-height:1.8; font-size:0.87rem">
-        <div><span class="chip chip-yellow">Articles</span> définis &amp; indéfinis</div>
-        <div><span class="chip chip-yellow">Pronoms</span> sujets, toniques</div>
-        <div><span class="chip chip-yellow">Adjectifs</span> possessifs (1+2), interrogatifs</div>
-        <div><span class="chip chip-yellow">Négation</span> ne…pas</div>
-        <div><span class="chip chip-yellow">Questions</span> intonation, est-ce que, inversion</div>
-        <div><span class="chip chip-yellow">Impératif</span> (1)</div>
-        <div><span class="chip chip-yellow">Prépositions</span> de lieu, en/à + pays</div>
-        <div><span class="chip chip-yellow">L'heure</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">🔤 Verbes appris</div>
-      <div style="line-height:2; font-size:0.87rem">
-        <span class="chip chip-green">être</span>
-        <span class="chip chip-green">avoir</span>
-        <span class="chip chip-green">s'appeler</span>
-        <span class="chip chip-green">habiter</span>
-        <span class="chip chip-green">parler</span>
-        <span class="chip chip-green">aimer</span>
-        <span class="chip chip-green">préférer</span>
-        <span class="chip chip-green">aller</span>
-        <span class="chip chip-green">pouvoir</span>
-        <span class="chip chip-green">vouloir</span>
-        <span class="chip chip-green">faire</span>
-        <span class="chip chip-green">venir</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">📢 Phonétique couverte</div>
-      <div style="line-height:1.8; font-size:0.87rem">
-        <div>↑↓ Intonation (questions/réponses)</div>
-        <div>🎵 Le rythme</div>
-        <div>🔤 L'alphabet (1+2)</div>
-        <div>🤫 Lettres finales muettes</div>
-        <div>🔗 Combinaisons de voyelles</div>
-        <div>[y] vs [u] · [ø] [œ]</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ════════════════════════════════════════════════
-     TAB 2 — VOCABULAIRE
-════════════════════════════════════════════════ -->
-<div id="tab-vocab" class="tab-content">
-  <div class="section-title">Vocabulaire</div>
-  <div class="section-sub">Tous les thèmes des leçons 1–14 · Cliquez sur un mot pour voir la traduction</div>
-
-  <input class="search-bar" id="vocabSearch" placeholder="🔍  Chercher un mot en français ou allemand…" oninput="filterVocab()">
-
-  <div class="vocab-filter" id="vocabFilter">
-    <button class="active" onclick="setVocabCategory('all', this)">Tout</button>
-    <button onclick="setVocabCategory('salutations', this)">Salutations</button>
-    <button onclick="setVocabCategory('presentation', this)">Se présenter</button>
-    <button onclick="setVocabCategory('famille', this)">Famille</button>
-    <button onclick="setVocabCategory('description', this)">Description</button>
-    <button onclick="setVocabCategory('professions', this)">Professions</button>
-    <button onclick="setVocabCategory('lieux', this)">Lieux &amp; ville</button>
-    <button onclick="setVocabCategory('direction', this)">Directions</button>
-    <button onclick="setVocabCategory('loisirs', this)">Loisirs &amp; sports</button>
-    <button onclick="setVocabCategory('temps', this)">Temps &amp; heure</button>
-    <button onclick="setVocabCategory('classe', this)">Classe</button>
-    <button onclick="setVocabCategory('nombres', this)">Nombres</button>
-  </div>
-
-  <div class="vocab-controls">
-    <button onclick="revealAll()">Révéler tout</button>
-    <button onclick="hideAll()">Masquer tout</button>
-    <span style="color:var(--muted); font-size:0.85rem; margin-left:8px">← cliquez sur un mot</span>
-  </div>
-
-  <div class="vocab-grid" id="vocabGrid"></div>
-</div>
-
-
-<!-- ════════════════════════════════════════════════
-     TAB 3 — GRAMMAIRE
-════════════════════════════════════════════════ -->
-<div id="tab-grammar" class="tab-content">
-  <div class="section-title">Grammaire</div>
-  <div class="section-sub">Règles, conjugaisons et tableaux — Leçons 1–14</div>
-
-  <div class="tabs-inner" id="grammarSubNav">
-    <button class="active" onclick="switchGrammar('verbes')">Verbes</button>
-    <button onclick="switchGrammar('pronoms')">Pronoms</button>
-    <button onclick="switchGrammar('articles')">Articles</button>
-    <button onclick="switchGrammar('adjectifs')">Adjectifs</button>
-    <button onclick="switchGrammar('questions')">Questions</button>
-    <button onclick="switchGrammar('negation')">Négation</button>
-    <button onclick="switchGrammar('prepositions')">Prépositions</button>
-    <button onclick="switchGrammar('heure')">L'heure</button>
-  </div>
-
-  <!-- VERBES -->
-  <div id="grammar-verbes" class="grammar-panel">
-    <div class="grid-2">
-
-      <div class="card">
-        <div class="card-title">être <span class="badge">présent</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th><th>Exemple</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">suis</td><td>Je suis étudiant.</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">es</td><td>Tu es français ?</td></tr>
-          <tr><td class="pronoun">il/elle/on</td><td class="form">est</td><td>Elle est médecin.</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">sommes</td><td>Nous sommes amis.</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">êtes</td><td>Vous êtes d'où ?</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">sont</td><td>Ils sont italiens.</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">avoir <span class="badge">présent</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th><th>Exemple</th></tr>
-          <tr><td class="pronoun">j'</td><td class="form">ai</td><td>J'ai 20 ans.</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">as</td><td>Tu as un vélo ?</td></tr>
-          <tr><td class="pronoun">il/elle/on</td><td class="form">a</td><td>Elle a un chat.</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">avons</td><td>Nous avons cours.</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">avez</td><td>Vous avez quel âge ?</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">ont</td><td>Ils ont faim.</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">s'appeler <span class="badge">présent</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">m'appelle</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">t'appelles</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">s'appelle</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">nous appelons</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">vous appelez</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">s'appellent</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">aller <span class="badge">présent · irrégulier</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th><th>Exemple</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">vais</td><td>Je vais au cinéma.</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">vas</td><td>Tu vas bien ?</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">va</td><td>Il va à Paris.</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">allons</td><td>Nous allons à la plage.</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">allez</td><td>Vous allez où ?</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">vont</td><td>Elles vont au marché.</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">pouvoir <span class="badge">présent · irrégulier</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">peux</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">peux</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">peut</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">pouvons</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">pouvez</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">peuvent</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">vouloir <span class="badge">présent · irrégulier</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">veux</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">veux</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">veut</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">voulons</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">voulez</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">veulent</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">faire <span class="badge">présent · irrégulier</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th><th>Exemple</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">fais</td><td>Je fais du sport.</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">fais</td><td>Tu fais quoi ?</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">fait</td><td>Il fait beau.</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">faisons</td><td>Nous faisons du vélo.</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">faites</td><td>Vous faites du yoga ?</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">font</td><td>Ils font la fête.</td></tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">venir <span class="badge">présent · irrégulier</span></div>
-        <table class="verb-table">
-          <tr><th>Pronom</th><th>Forme</th><th>Exemple</th></tr>
-          <tr><td class="pronoun">je</td><td class="form">viens</td><td>Je viens de Berlin.</td></tr>
-          <tr><td class="pronoun">tu</td><td class="form">viens</td><td>Tu viens avec moi ?</td></tr>
-          <tr><td class="pronoun">il/elle</td><td class="form">vient</td><td>Elle vient demain.</td></tr>
-          <tr><td class="pronoun">nous</td><td class="form">venons</td><td>Nous venons à 20h.</td></tr>
-          <tr><td class="pronoun">vous</td><td class="form">venez</td><td>Vous venez d'où ?</td></tr>
-          <tr><td class="pronoun">ils/elles</td><td class="form">viennent</td><td>Ils viennent samedi.</td></tr>
-        </table>
-      </div>
-
-      <div class="card" style="grid-column: 1 / -1">
-        <div class="card-title">Verbes en -ER <span class="badge">réguliers</span></div>
-        <div style="font-size:0.88rem; color:var(--muted); margin-bottom:12px">aimer, parler, habiter, préférer, écouter, regarder, travailler…</div>
-        <div class="grid-2">
-          <table class="verb-table">
-            <tr><th>parler</th><th></th></tr>
-            <tr><td class="pronoun">je</td><td class="form">parle</td></tr>
-            <tr><td class="pronoun">tu</td><td class="form">parles</td></tr>
-            <tr><td class="pronoun">il/elle</td><td class="form">parle</td></tr>
-            <tr><td class="pronoun">nous</td><td class="form">parlons</td></tr>
-            <tr><td class="pronoun">vous</td><td class="form">parlez</td></tr>
-            <tr><td class="pronoun">ils/elles</td><td class="form">parlent</td></tr>
-          </table>
-          <table class="verb-table">
-            <tr><th>aimer</th><th></th></tr>
-            <tr><td class="pronoun">je</td><td class="form">aime</td></tr>
-            <tr><td class="pronoun">tu</td><td class="form">aimes</td></tr>
-            <tr><td class="pronoun">il/elle</td><td class="form">aime</td></tr>
-            <tr><td class="pronoun">nous</td><td class="form">aimons</td></tr>
-            <tr><td class="pronoun">vous</td><td class="form">aimez</td></tr>
-            <tr><td class="pronoun">ils/elles</td><td class="form">aiment</td></tr>
-          </table>
-        </div>
-        <div class="rule-box" style="margin-top:12px">
-          <div class="rule-title">Terminaisons -ER :</div>
-          <div class="rule-body">-e · -es · -e · -ons · -ez · -ent &nbsp;(le -s final ne se prononce pas !)</div>
-          <div class="ex">Je parle<s>s</s> → je parle / Ils aiment<s>t</s> → ils aim[ent]</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- PRONOMS -->
-  <div id="grammar-pronoms" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">Pronoms personnels sujets</div>
-      <table class="pronoun-table">
-        <tr><th>Singulier</th><th>Pluriel</th></tr>
-        <tr><td class="highlight">je / j'</td><td class="highlight">nous</td></tr>
-        <tr><td class="highlight">tu</td><td class="highlight">vous</td></tr>
-        <tr><td class="highlight">il / elle / on</td><td class="highlight">ils / elles</td></tr>
-      </table>
-      <div class="rule-box" style="margin-top:12px">
-        <div class="rule-title">tu vs vous</div>
-        <div class="rule-body"><strong>tu</strong> → informal, friends, family, young people<br>
-        <strong>vous</strong> → formal (adults you don't know), or plural (multiple people)</div>
-        <div class="ex">Tu vas bien ? (ami) / Vous allez bien ? (professeur)</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Pronoms toniques <span class="badge">Leçon 14</span></div>
-      <table class="pronoun-table">
-        <tr><th>Sujet</th><th>Tonique</th><th>Usage</th></tr>
-        <tr><td>je</td><td class="highlight">moi</td><td>Moi, j'aime le sport.</td></tr>
-        <tr><td>tu</td><td class="highlight">toi</td><td>Et toi ?</td></tr>
-        <tr><td>il</td><td class="highlight">lui</td><td>C'est lui.</td></tr>
-        <tr><td>elle</td><td class="highlight">elle</td><td>C'est elle.</td></tr>
-        <tr><td>nous</td><td class="highlight">nous</td><td>Chez nous.</td></tr>
-        <tr><td>vous</td><td class="highlight">vous</td><td>Et vous ?</td></tr>
-        <tr><td>ils</td><td class="highlight">eux</td><td>C'est eux.</td></tr>
-        <tr><td>elles</td><td class="highlight">elles</td><td>C'est elles.</td></tr>
-      </table>
-      <div class="rule-box" style="margin-top:12px">
-        <div class="rule-title">Quand utiliser les pronoms toniques ?</div>
-        <div class="rule-body">1. Pour insister : <em>Moi, j'adore le cinéma.</em><br>
-        2. Après une préposition : <em>chez moi, avec toi, sans lui</em><br>
-        3. Seul ou en réponse courte : <em>Qui aime le jazz ? — Moi !</em><br>
-        4. Comparaison : <em>Il est plus grand que toi.</em></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Adjectifs possessifs</div>
-      <table class="pronoun-table">
-        <tr><th>Possesseur</th><th>Masc. sing.</th><th>Fém. sing.</th><th>Pluriel</th></tr>
-        <tr><td>je</td><td class="highlight">mon</td><td class="highlight">ma</td><td class="highlight">mes</td></tr>
-        <tr><td>tu</td><td class="highlight">ton</td><td class="highlight">ta</td><td class="highlight">tes</td></tr>
-        <tr><td>il/elle/on</td><td class="highlight">son</td><td class="highlight">sa</td><td class="highlight">ses</td></tr>
-        <tr><td>nous</td><td class="highlight">notre</td><td class="highlight">notre</td><td class="highlight">nos</td></tr>
-        <tr><td>vous</td><td class="highlight">votre</td><td class="highlight">votre</td><td class="highlight">vos</td></tr>
-        <tr><td>ils/elles</td><td class="highlight">leur</td><td class="highlight">leur</td><td class="highlight">leurs</td></tr>
-      </table>
-      <div class="rule-box" style="margin-top:12px">
-        <div class="rule-title">⚠️ Attention !</div>
-        <div class="rule-body">Devant un nom féminin commençant par une voyelle ou h muet : <strong>mon, ton, son</strong> (pas ma/ta/sa)<br></div>
-        <div class="ex">mon amie (pas "ma amie") · son école · ton adresse</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ARTICLES -->
-  <div id="grammar-articles" class="grammar-panel" style="display:none">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-title">Articles définis <span class="badge">Leçon 4</span></div>
-        <table class="pronoun-table">
-          <tr><th></th><th>Masc.</th><th>Fém.</th><th>Pluriel</th></tr>
-          <tr><td>Article</td><td class="highlight">le</td><td class="highlight">la</td><td class="highlight">les</td></tr>
-          <tr><td>+ voyelle/h</td><td class="highlight" colspan="2">l'</td><td class="highlight">les</td></tr>
-        </table>
-        <div class="rule-box" style="margin-top:10px">
-          <div class="rule-title">Utilisation</div>
-          <div class="rule-body">Chose connue, unique, générale :<br>
-          <em>J'aime le chocolat. La France est belle. L'été est chaud.</em></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">Articles indéfinis <span class="badge">Leçon 6</span></div>
-        <table class="pronoun-table">
-          <tr><th></th><th>Masc.</th><th>Fém.</th><th>Pluriel</th></tr>
-          <tr><td>Article</td><td class="highlight">un</td><td class="highlight">une</td><td class="highlight">des</td></tr>
-        </table>
-        <div class="rule-box" style="margin-top:10px">
-          <div class="rule-title">Utilisation</div>
-          <div class="rule-body">Chose non spécifiée, une parmi plusieurs :<br>
-          <em>J'ai un frère et une sœur. Il y a des cafés ici.</em></div>
-        </div>
-        <div class="rule-box">
-          <div class="rule-title">⚠️ Après la négation</div>
-          <div class="rule-body">un/une/des → <strong>de/d'</strong><br></div>
-          <div class="ex">J'ai un chat. → Je n'ai <strong>pas de</strong> chat.</div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Prépositions + pays / villes <span class="badge">Leçon 12</span></div>
-      <table class="pronoun-table">
-        <tr><th>Situation</th><th>Préposition</th><th>Exemple</th></tr>
-        <tr><td>Pays féminin (ou commençant par voyelle)</td><td class="highlight">en</td><td>en France, en Italie, en Espagne, en Iran</td></tr>
-        <tr><td>Pays masculin</td><td class="highlight">au</td><td>au Canada, au Mexique, au Japon</td></tr>
-        <tr><td>Pays pluriel</td><td class="highlight">aux</td><td>aux États-Unis, aux Pays-Bas</td></tr>
-        <tr><td>Ville</td><td class="highlight">à</td><td>à Paris, à Berlin, à Tokyo</td></tr>
-      </table>
-      <div class="rule-box" style="margin-top:10px">
-        <div class="rule-title">Astuce : genre des pays</div>
-        <div class="rule-body">La plupart des pays en <strong>-e</strong> sont féminins : la France, l'Italie, la Belgique…<br>
-        Exceptions : le Mexique, le Cambodge, le Zimbabwe</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADJECTIFS -->
-  <div id="grammar-adjectifs" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">Masculin / Féminin des adjectifs <span class="badge">Leçon 9</span></div>
-      <table class="pronoun-table">
-        <tr><th>Règle</th><th>Masculin</th><th>Féminin</th></tr>
-        <tr><td>Règle générale → ajouter -e</td><td>grand</td><td class="highlight">grande</td></tr>
-        <tr><td>Déjà en -e → invariable</td><td>jeune</td><td class="highlight">jeune</td></tr>
-        <tr><td>-eux → -euse</td><td>sérieux</td><td class="highlight">sérieuse</td></tr>
-        <tr><td>-eur → -euse</td><td>travailleur</td><td class="highlight">travailleuse</td></tr>
-        <tr><td>-if → -ive</td><td>sportif</td><td class="highlight">sportive</td></tr>
-        <tr><td>-en → -enne</td><td>canadien</td><td class="highlight">canadienne</td></tr>
-        <tr><td>-on → -onne</td><td>bon</td><td class="highlight">bonne</td></tr>
-        <tr><td>Irréguliers</td><td>beau / vieux</td><td class="highlight">belle / vieille</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="card-title">Pluriel des noms et adjectifs <span class="badge">Leçon 8</span></div>
-      <table class="pronoun-table">
-        <tr><th>Règle</th><th>Singulier</th><th>Pluriel</th></tr>
-        <tr><td>Règle générale → + s</td><td>un ami</td><td class="highlight">des amis</td></tr>
-        <tr><td>Déjà en -s/-x/-z → invariable</td><td>un bras</td><td class="highlight">des bras</td></tr>
-        <tr><td>-eau → -eaux</td><td>un chapeau</td><td class="highlight">des chapeaux</td></tr>
-        <tr><td>-al → -aux</td><td>un animal</td><td class="highlight">des animaux</td></tr>
-        <tr><td>-ou → -ous (plupart)</td><td>un trou</td><td class="highlight">des trous</td></tr>
-        <tr><td>Exceptions -ou → -oux</td><td>un genou, un bijou</td><td class="highlight">des genoux, des bijoux</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="card-title">Adjectif interrogatif quel/quelle <span class="badge">Leçon 5</span></div>
-      <table class="pronoun-table">
-        <tr><th></th><th>Masc. sing.</th><th>Fém. sing.</th><th>Masc. pl.</th><th>Fém. pl.</th></tr>
-        <tr><td>Forme</td><td class="highlight">quel</td><td class="highlight">quelle</td><td class="highlight">quels</td><td class="highlight">quelles</td></tr>
-      </table>
-      <div class="rule-box" style="margin-top:10px">
-        <div class="ex">Quel âge as-tu ? · Quelle est ta nationalité ? · Quels sont tes loisirs ?</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- QUESTIONS -->
-  <div id="grammar-questions" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">Les 3 types de questions</div>
-      <div class="rule-box">
-        <div class="rule-title">1. Intonation ↑ (plus informel)</div>
-        <div class="rule-body">Même ordre que la phrase affirmative, voix monte à la fin.</div>
-        <div class="ex">Tu parles français ? · Il est français ?</div>
-      </div>
-      <div class="rule-box">
-        <div class="rule-title">2. Est-ce que…? (neutre)</div>
-        <div class="rule-body">On ajoute "est-ce que" au début de la phrase.</div>
-        <div class="ex">Est-ce que tu parles français ? · Est-ce qu'il est français ?</div>
-      </div>
-      <div class="rule-box">
-        <div class="rule-title">3. Inversion (plus formel)</div>
-        <div class="rule-body">On inverse le verbe et le pronom sujet, reliés par un trait d'union.<br>
-        Si il/elle, on ajoute -t- entre deux voyelles.</div>
-        <div class="ex">Parles-tu français ? · Est-il français ? · Parle-t-il français ?</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title">Mots interrogatifs</div>
-      <table class="pronoun-table">
-        <tr><th>Mot</th><th>Signification</th><th>Exemple</th></tr>
-        <tr><td class="highlight">qui</td><td>who / wer</td><td>Qui est-ce ?</td></tr>
-        <tr><td class="highlight">quoi / que / qu'</td><td>what / was</td><td>Qu'est-ce que c'est ?</td></tr>
-        <tr><td class="highlight">où</td><td>where / wo</td><td>Vous habitez où ?</td></tr>
-        <tr><td class="highlight">quand</td><td>when / wann</td><td>On se retrouve quand ?</td></tr>
-        <tr><td class="highlight">comment</td><td>how / wie</td><td>Comment tu t'appelles ?</td></tr>
-        <tr><td class="highlight">quel(le)</td><td>which/what / welch-</td><td>Quel est ton prénom ?</td></tr>
-        <tr><td class="highlight">combien</td><td>how much / wie viel</td><td>C'est combien ?</td></tr>
-        <tr><td class="highlight">pourquoi</td><td>why / warum</td><td>Pourquoi tu ris ?</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <!-- NEGATION -->
-  <div id="grammar-negation" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">La négation <span class="badge">Leçon 10</span></div>
-      <div class="rule-box">
-        <div class="rule-title">ne…pas — Structure</div>
-        <div class="rule-body"><strong>ne</strong> se place avant le verbe · <strong>pas</strong> se place après le verbe<br>
-        Devant une voyelle : <strong>ne</strong> → <strong>n'</strong></div>
-        <div class="ex">Je <strong>ne</strong> parle <strong>pas</strong> espagnol.<br>
-        Il <strong>n'</strong>aime <strong>pas</strong> le cinéma.<br>
-        Nous <strong>ne</strong> sommes <strong>pas</strong> anglais.</div>
-      </div>
-      <div class="rule-box">
-        <div class="rule-title">Moi aussi / Moi non plus</div>
-        <div class="rule-body">
-          <strong>Moi aussi</strong> = accord avec phrase affirmative (Me too)<br>
-          <strong>Moi non plus</strong> = accord avec phrase négative (Me neither)
-        </div>
-        <div class="ex">
-          — J'aime le sport. — <strong>Moi aussi !</strong><br>
-          — Je n'aime pas le sport. — <strong>Moi non plus !</strong><br>
-          — J'aime le sport. — <strong>Pas moi.</strong> (désaccord)<br>
-          — Je n'aime pas le sport. — <strong>Moi si.</strong> (désaccord)
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PREPOSITIONS -->
-  <div id="grammar-prepositions" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">Prépositions de lieu (1) <span class="badge">Leçon 12</span></div>
-      <table class="pronoun-table">
-        <tr><th>Préposition</th><th>Sens</th><th>Exemple</th></tr>
-        <tr><td class="highlight">à côté de</td><td>next to / neben</td><td>La pharmacie est à côté de la boulangerie.</td></tr>
-        <tr><td class="highlight">loin de</td><td>far from / weit von</td><td>La gare est loin d'ici.</td></tr>
-        <tr><td class="highlight">près de</td><td>near / nah bei</td><td>J'habite près du parc.</td></tr>
-        <tr><td class="highlight">en face de</td><td>opposite / gegenüber</td><td>Le café est en face de la mairie.</td></tr>
-        <tr><td class="highlight">ici / là</td><td>here / there</td><td>C'est ici. Venez là !</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="card-title">Impératif (1) <span class="badge">Leçon 13</span></div>
-      <div class="rule-box">
-        <div class="rule-title">Formation : enlever le pronom sujet</div>
-        <div class="rule-body">3 formes : <strong>tu / nous / vous</strong><br>
-        Pour les verbes -ER : le "s" de la forme "tu" disparaît à l'impératif</div>
-        <div class="ex">
-          Tourner → <strong>Tourne</strong> à droite ! (pas "Tournes")<br>
-          Prendre → <strong>Prenez</strong> la rue de Rivoli.<br>
-          Aller → <strong>Va</strong> tout droit !
-        </div>
-      </div>
-      <div class="rule-box">
-        <div class="rule-title">Directions courantes</div>
-        <div class="rule-body">
-          <strong>Allez / Va</strong> tout droit → go straight<br>
-          <strong>Tournez / Tourne</strong> à droite/gauche → turn right/left<br>
-          <strong>Prenez / Prends</strong> la rue… → take the street…<br>
-          <strong>Traversez / Traverse</strong> le pont → cross the bridge<br>
-          <strong>Continuez / Continue</strong> jusqu'à… → continue until…
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- L'HEURE -->
-  <div id="grammar-heure" class="grammar-panel" style="display:none">
-    <div class="card">
-      <div class="card-title">L'heure <span class="badge">Leçon 14</span></div>
-      <div class="grid-2">
-        <div>
-          <div class="rule-box">
-            <div class="rule-title">Demander l'heure</div>
-            <div class="rule-body">
-              Quelle heure est-il ?<br>
-              Il est quelle heure ?<br>
-              Vous avez l'heure s'il vous plaît ?
-            </div>
-          </div>
-          <div class="rule-box">
-            <div class="rule-title">Dire l'heure</div>
-            <div class="rule-body">
-              Il est <strong>une heure</strong> (1h00)<br>
-              Il est <strong>deux heures</strong> (2h00)<br>
-              Il est <strong>deux heures et demie</strong> (2h30)<br>
-              Il est <strong>deux heures et quart</strong> (2h15)<br>
-              Il est <strong>deux heures moins le quart</strong> (1h45)<br>
-              Il est <strong>midi</strong> (12h00)<br>
-              Il est <strong>minuit</strong> (0h00)
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="rule-box">
-            <div class="rule-title">Indicateurs de temps (L14)</div>
-            <div class="rule-body">
-              <strong>à</strong> + heure : <em>à 8 heures, à midi</em><br>
-              <strong>entre</strong> … <strong>et</strong> … : <em>entre 14h et 16h</em><br>
-              <strong>le</strong> + jour : <em>le lundi, le samedi</em><br>
-              <strong>le + jour ou + moment</strong> : <em>le soir, le matin</em>
-            </div>
-          </div>
-          <div class="rule-box">
-            <div class="rule-title">Moments de la journée</div>
-            <div class="rule-body">
-              le matin (morning) · l'après-midi (afternoon)<br>
-              le soir (evening) · la nuit (night)<br>
-              <em>Ce soir → tonight / demain matin → tomorrow morning</em>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- end grammar tab -->
-
-
-<!-- ════════════════════════════════════════════════
-     TAB 4 — DISCUSSION
-════════════════════════════════════════════════ -->
-<div id="tab-speaking" class="tab-content">
-  <div class="section-title">Discussion &amp; Phrases utiles</div>
-  <div class="section-sub">Expressions clés pour avoir des conversations simples · Leçons 1–14</div>
-
-  <!-- Greetings -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">👋</span> Se saluer &amp; prendre congé</div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue informel (entre amis)</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Salut ! Ça va ?<span class="trans">Hi! How's it going?</span></span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Ça va bien, merci ! Et toi ?<span class="trans">I'm doing well, thanks! And you?</span></span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Pas mal. À bientôt !<span class="trans">Not bad. See you soon!</span></span></div>
-    </div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue formel (avec un professeur)</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Bonjour ! Vous allez bien ?<span class="trans">Good day! How are you doing?</span></span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Très bien, merci. Et vous ?<span class="trans">Very well, thank you. And you?</span></span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Bien, merci. Au revoir !<span class="trans">Fine, thanks. Goodbye!</span></span></div>
-    </div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">Bonjour !</span><span class="de-phrase">Guten Tag! / Hallo!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Bonsoir !</span><span class="de-phrase">Guten Abend!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Salut !</span><span class="de-phrase">Hallo! / Hi!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Au revoir !</span><span class="de-phrase">Auf Wiedersehen!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">À bientôt !</span><span class="de-phrase">Bis bald!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">À demain !</span><span class="de-phrase">Bis morgen!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Bonne journée !</span><span class="de-phrase">Schönen Tag noch!</span></div>
-    </div>
-  </div>
-
-  <!-- Se présenter -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">🙋</span> Se présenter</div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue — Première rencontre</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Bonjour ! Je m'appelle Timon. Et vous ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Bonjour ! Je m'appelle Marie. Enchanté(e) !</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Vous êtes de quelle nationalité ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Je suis française. Et vous ?</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Je suis allemand. J'habite à Aix-la-Chapelle.</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Vous parlez très bien français !</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Merci ! J'apprends depuis six mois.</span></div>
-    </div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">Je m'appelle…</span><span class="de-phrase">Ich heiße…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Mon prénom est… / Mon nom est…</span><span class="de-phrase">Mein Vorname ist… / Mein Nachname ist…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">J'ai [vingt] ans.</span><span class="de-phrase">Ich bin [zwanzig] Jahre alt.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je suis allemand(e).</span><span class="de-phrase">Ich bin Deutsch(e/er).</span></div>
-      <div class="phrase-row"><span class="fr-phrase">J'habite à [Berlin] / en [Allemagne].</span><span class="de-phrase">Ich wohne in [Berlin] / in [Deutschland].</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je suis étudiant(e).</span><span class="de-phrase">Ich bin Student/in.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je parle allemand et un peu français.</span><span class="de-phrase">Ich spreche Deutsch und ein bisschen Französisch.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Mon numéro de téléphone est le…</span><span class="de-phrase">Meine Telefonnummer ist…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Mon adresse e-mail est…</span><span class="de-phrase">Meine E-Mail-Adresse ist…</span></div>
-    </div>
-  </div>
-
-  <!-- Famille / Description -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">👨‍👩‍👧</span> La famille &amp; décrire une personne</div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">J'ai un frère / une sœur.</span><span class="de-phrase">Ich habe einen Bruder / eine Schwester.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je suis fils/fille unique.</span><span class="de-phrase">Ich bin Einzelkind.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Mes parents s'appellent…</span><span class="de-phrase">Meine Eltern heißen…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Il/Elle est grand(e) et brun(e).</span><span class="de-phrase">Er/Sie ist groß und brünett.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Il/Elle a les yeux bleus / verts / marron.</span><span class="de-phrase">Er/Sie hat blaue / grüne / braune Augen.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Il/Elle est sympa et sportif/sportive.</span><span class="de-phrase">Er/Sie ist sympathisch und sportlich.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">C'est mon/ma meilleur(e) ami(e).</span><span class="de-phrase">Er/Sie ist mein bester Freund / meine beste Freundin.</span></div>
-    </div>
-  </div>
-
-  <!-- Goûts -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">❤️</span> Exprimer ses goûts</div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue — Les loisirs</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Qu'est-ce que tu aimes comme sport ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">J'adore le football ! Et toi ?</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Moi, je préfère la natation. Je n'aime pas trop le foot.</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Tu aimes le cinéma ?</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Oui, j'aime beaucoup ça ! Et toi ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Moi aussi !</span></div>
-    </div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">J'adore / J'aime beaucoup…</span><span class="de-phrase">Ich liebe / Ich mag sehr…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">J'aime bien…</span><span class="de-phrase">Ich mag… (ganz gut)</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je n'aime pas tellement…</span><span class="de-phrase">Ich mag… nicht so sehr</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je déteste…</span><span class="de-phrase">Ich hasse…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je préfère … à …</span><span class="de-phrase">Ich bevorzuge … gegenüber …</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Moi aussi ! / Moi non plus !</span><span class="de-phrase">Ich auch! / Ich auch nicht!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Pas moi. / Moi si.</span><span class="de-phrase">Ich nicht. / Ich schon.</span></div>
-    </div>
-  </div>
-
-  <!-- Directions -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">🗺️</span> Demander &amp; indiquer un chemin</div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue — Dans la rue</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Excusez-moi, je cherche la gare. C'est loin ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Non, c'est assez près. Allez tout droit, prenez la deuxième rue à gauche, puis tournez à droite. La gare est en face de vous.</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">C'est à combien de minutes à pied ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Environ dix minutes.</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Merci beaucoup !</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">De rien, bonne journée !</span></div>
-    </div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">Excusez-moi, où est… ?</span><span class="de-phrase">Entschuldigung, wo ist… ?</span></div>
-      <div class="phrase-row"><span class="fr-phrase">C'est loin d'ici ?</span><span class="de-phrase">Ist das weit von hier?</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Allez / Va tout droit.</span><span class="de-phrase">Gehen Sie / Geh geradeaus.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Tournez / Tourne à gauche / à droite.</span><span class="de-phrase">Biegen Sie / Biege links / rechts ab.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Prenez / Prends la première rue à gauche.</span><span class="de-phrase">Nehmen Sie / Nimm die erste Straße links.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">C'est à côté de la boulangerie.</span><span class="de-phrase">Es ist neben der Bäckerei.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">C'est en face de la mairie.</span><span class="de-phrase">Es ist gegenüber dem Rathaus.</span></div>
-    </div>
-  </div>
-
-  <!-- Proposer une sortie -->
-  <div class="phrase-category">
-    <div class="phrase-category-title"><span class="emoji">🎉</span> Proposer, accepter &amp; refuser une sortie</div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Dialogue — Inviter un ami</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Tu veux aller au cinéma ce soir ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Oui, bonne idée ! À quelle heure ?</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">La séance est à vingt heures trente. On se retrouve à vingt heures devant le cinéma ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Parfait ! À ce soir !</span></div>
-    </div>
-    <div class="dialogue-box">
-      <div class="dialogue-title">Refus poli</div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Tu peux venir samedi ?</span></div>
-      <div class="dialogue-line"><span class="speaker">B:</span><span class="speech">Je suis désolé(e), je ne peux pas. J'ai un rendez-vous. Peut-être dimanche ?</span></div>
-      <div class="dialogue-line"><span class="speaker">A:</span><span class="speech">Oui, dimanche c'est possible. À quelle heure ?</span></div>
-    </div>
-    <div class="phrase-list">
-      <div class="phrase-row"><span class="fr-phrase">Tu veux / Vous voulez…?</span><span class="de-phrase">Willst du / Wollen Sie…?</span></div>
-      <div class="phrase-row"><span class="fr-phrase">On peut / Tu peux…?</span><span class="de-phrase">Können wir / Kannst du…?</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Oui, bonne idée ! / Avec plaisir !</span><span class="de-phrase">Ja, gute Idee! / Gerne!</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je suis désolé(e), je ne peux pas.</span><span class="de-phrase">Es tut mir leid, ich kann nicht.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Je suis occupé(e).</span><span class="de-phrase">Ich bin beschäftigt.</span></div>
-      <div class="phrase-row"><span class="fr-phrase">On se retrouve à…h devant…</span><span class="de-phrase">Wir treffen uns um …Uhr vor…</span></div>
-      <div class="phrase-row"><span class="fr-phrase">C'est à quelle heure ?</span><span class="de-phrase">Um wie viel Uhr ist das?</span></div>
-      <div class="phrase-row"><span class="fr-phrase">Il est … heures.</span><span class="de-phrase">Es ist … Uhr.</span></div>
-    </div>
-  </div>
-
-</div><!-- end speaking tab -->
-
-
-<!-- ════════════════════════════════════════════════
-     TAB 5 — PHONÉTIQUE
-════════════════════════════════════════════════ -->
-<div id="tab-phonetics" class="tab-content">
-  <div class="section-title">Phonétique</div>
-  <div class="section-sub">Prononciation &amp; sons du français · Leçons 1–14</div>
-
-  <div class="phon-card">
-    <div class="phon-title">L'intonation <span class="chip chip-yellow">Leçon 1</span></div>
-    <p style="font-size:0.88rem; margin-bottom:10px; color:var(--muted)">En français, la voix monte ↑ pour les questions et descend ↓ pour les réponses et affirmations.</p>
-    <div style="font-size:0.95rem; line-height:2.2">
-      <div>Ça va ? <span class="arrow-up">↑</span> &nbsp;&nbsp;→&nbsp;&nbsp; Ça va. <span class="arrow-down">↓</span></div>
-      <div>Tu es français ? <span class="arrow-up">↑</span> &nbsp;&nbsp;→&nbsp;&nbsp; Oui, je suis français. <span class="arrow-down">↓</span></div>
-      <div>Il vient ce soir ? <span class="arrow-up">↑</span> &nbsp;&nbsp;→&nbsp;&nbsp; Non, il ne vient pas. <span class="arrow-down">↓</span></div>
-    </div>
-  </div>
-
-  <div class="phon-card">
-    <div class="phon-title">Le rythme &amp; les syllabes <span class="chip chip-yellow">Leçon 4</span></div>
-    <p style="font-size:0.88rem; margin-bottom:10px; color:var(--muted)">En français, toutes les syllabes sont presque égales en durée. L'accent tombe toujours sur la <strong>dernière syllabe</strong> du groupe.</p>
-    <div style="font-size:0.92rem; line-height:2">
-      <div>bon-jour → bon-<strong>JOUR</strong></div>
-      <div>je-m'ap-pelle → je-m'ap-<strong>PELLE</strong></div>
-      <div>je-suis-é-tu-diant → je-suis-é-tu-di-<strong>ANT</strong></div>
-    </div>
-  </div>
-
-  <div class="phon-card">
-    <div class="phon-title">Lettres finales muettes <span class="chip chip-yellow">Leçon 9</span></div>
-    <p style="font-size:0.88rem; margin-bottom:10px; color:var(--muted)">En français, les lettres finales <strong>-s, -t, -d, -x, -z, -p</strong> ne se prononcent généralement pas.</p>
-    <div class="phon-examples">
-      <span class="phon-word">grand<s>d</s> <span class="ipa">[grɑ̃]</span></span>
-      <span class="phon-word">petit<s>t</s> <span class="ipa">[pəti]</span></span>
-      <span class="phon-word">ils parlent<s>t</s> <span class="ipa">[parl]</span></span>
-      <span class="phon-word">vous êtes<s>s</s> <span class="ipa">[ɛt]</span></span>
-      <span class="phon-word">un livre<s>?</s> → le "e" final muet</span>
-    </div>
-    <div class="rule-box" style="margin-top:10px">
-      <div class="rule-title">⚠️ Exception : la liaison</div>
-      <div class="rule-body">La lettre finale muette SE prononce si le mot suivant commence par une voyelle ou un h muet.</div>
-      <div class="ex">les<s>s</s> amis → les_amis [lezami] · vous<s>s</s> êtes → vous_êtes [vuzɛt]</div>
-    </div>
-  </div>
-
-  <div class="phon-card">
-    <div class="phon-title">Sons [y] vs [u] <span class="chip chip-yellow">Leçon 13</span></div>
-    <p style="font-size:0.88rem; margin-bottom:10px; color:var(--muted)">Une des distinctions les plus importantes pour les germanophones !</p>
-    <div class="grid-2">
-      <div>
-        <div class="phon-symbol">[y]</div>
-        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px">lèvres en avant, langue vers le haut/avant (comme "ü" en allemand)</div>
-        <div class="phon-examples">
-          <span class="phon-word">tu <span class="ipa">[ty]</span></span>
-          <span class="phon-word">une <span class="ipa">[yn]</span></span>
-          <span class="phon-word">sur <span class="ipa">[syʁ]</span></span>
-          <span class="phon-word">rue <span class="ipa">[ʁy]</span></span>
-          <span class="phon-word">du <span class="ipa">[dy]</span></span>
-        </div>
-      </div>
-      <div>
-        <div class="phon-symbol">[u]</div>
-        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:8px">lèvres arrondies, langue vers le bas/arrière (comme "u" en allemand)</div>
-        <div class="phon-examples">
-          <span class="phon-word">vous <span class="ipa">[vu]</span></span>
-          <span class="phon-word">tout <span class="ipa">[tu]</span></span>
-          <span class="phon-word">ou <span class="ipa">[u]</span></span>
-          <span class="phon-word">coup <span class="ipa">[ku]</span></span>
-          <span class="phon-word">rouge <span class="ipa">[ʁuʒ]</span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="phon-card">
-    <div class="phon-title">Combinaisons de voyelles <span class="chip chip-yellow">Leçon 10</span></div>
-    <table class="pronoun-table">
-      <tr><th>Graphie</th><th>Son</th><th>Exemples</th></tr>
-      <tr><td class="highlight">ou</td><td>[u]</td><td>vous, bonjour, rouge</td></tr>
-      <tr><td class="highlight">eu / œu</td><td>[ø] ou [œ]</td><td>deux, feu / cœur, sœur</td></tr>
-      <tr><td class="highlight">oi</td><td>[wa]</td><td>moi, toi, boire, voiture</td></tr>
-      <tr><td class="highlight">ai / ei</td><td>[ɛ]</td><td>j'ai, mais, reine</td></tr>
-      <tr><td class="highlight">au / eau</td><td>[o]</td><td>au, beau, chapeau</td></tr>
-      <tr><td class="highlight">an / am / en / em</td><td>[ɑ̃]</td><td>France, temps, enfant</td></tr>
-      <tr><td class="highlight">in / im / ain / ein</td><td>[ɛ̃]</td><td>vin, matin, pain, plein</td></tr>
-      <tr><td class="highlight">on / om</td><td>[ɔ̃]</td><td>bon, nom, maison</td></tr>
-      <tr><td class="highlight">un / um</td><td>[œ̃]</td><td>un, parfum</td></tr>
-    </table>
-  </div>
-
-  <div class="phon-card">
-    <div class="phon-title">L'alphabet français <span class="chip chip-yellow">Leçon 2</span></div>
-    <p style="font-size:0.88rem; margin-bottom:12px; color:var(--muted)">Sons particuliers à retenir pour les germanophones :</p>
-    <table class="pronoun-table">
-      <tr><th>Lettre</th><th>Prononciation</th><th>Exemple</th></tr>
-      <tr><td class="highlight">E</td><td>[ə]</td><td>le, ce, de</td></tr>
-      <tr><td class="highlight">G</td><td>[ʒe] devant e/i · [g] sinon</td><td>géographie / garçon</td></tr>
-      <tr><td class="highlight">H</td><td>muet (jamais prononcé)</td><td>heure → l'heure</td></tr>
-      <tr><td class="highlight">J</td><td>[ʒi] — comme le "j" de "jardin"</td><td>je, jour</td></tr>
-      <tr><td class="highlight">R</td><td>[ʁ] — R grasseyé (du fond de la gorge)</td><td>rouge, rue, Bonjour</td></tr>
-      <tr><td class="highlight">U</td><td>[y] — bouche en avant !</td><td>tu, une, rue</td></tr>
-      <tr><td class="highlight">W</td><td>[dubləve]</td><td>WC, wifi</td></tr>
-    </table>
-  </div>
-
-</div><!-- end phonetics tab -->
-
-</main><!-- end main -->
+  <div id="errList"></div>
+</section>
+</main>
 
 <script>
-// ── Tab switching ──────────────────────────────────────────
-function switchTab(name) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  document.querySelector(`#mainNav button[data-tab="${name}"]`).classList.add('active');
-}
-
-// ── Grammar sub-tabs ───────────────────────────────────────
-function switchGrammar(name) {
-  document.querySelectorAll('.grammar-panel').forEach(p => p.style.display = 'none');
-  document.querySelectorAll('#grammarSubNav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('grammar-' + name).style.display = 'block';
-  event.target.classList.add('active');
-}
-
-// ── Vocabulary data ────────────────────────────────────────
-const vocabData = [
-  // Salutations
-  { fr: 'Bonjour', de: 'Guten Tag / Hallo', cat: 'salutations' },
-  { fr: 'Salut !', de: 'Hallo! / Hi!', cat: 'salutations' },
-  { fr: 'Bonsoir', de: 'Guten Abend', cat: 'salutations' },
-  { fr: 'Au revoir', de: 'Auf Wiedersehen', cat: 'salutations' },
-  { fr: 'À bientôt', de: 'Bis bald', cat: 'salutations' },
-  { fr: 'À demain', de: 'Bis morgen', cat: 'salutations' },
-  { fr: 'Ça va ?', de: 'Wie geht\'s?', cat: 'salutations' },
-  { fr: 'Ça va bien.', de: 'Es geht mir gut.', cat: 'salutations' },
-  { fr: 'Très bien, merci.', de: 'Sehr gut, danke.', cat: 'salutations' },
-  { fr: 'Pas mal.', de: 'Nicht schlecht.', cat: 'salutations' },
-  { fr: 'Comme ci comme ça.', de: 'So la la.', cat: 'salutations' },
-  // Se présenter
-  { fr: 'Je m\'appelle…', de: 'Ich heiße…', cat: 'presentation' },
-  { fr: 'J\'ai [vingt] ans.', de: 'Ich bin [zwanzig] Jahre alt.', cat: 'presentation' },
-  { fr: 'J\'habite à Berlin.', de: 'Ich wohne in Berlin.', cat: 'presentation' },
-  { fr: 'Je suis allemand(e).', de: 'Ich bin Deutsch(er/e).', cat: 'presentation' },
-  { fr: 'Je parle français.', de: 'Ich spreche Französisch.', cat: 'presentation' },
-  { fr: 'Je suis étudiant(e).', de: 'Ich bin Student/in.', cat: 'presentation' },
-  { fr: 'Enchanté(e) !', de: 'Freut mich!', cat: 'presentation' },
-  { fr: 'Vous venez d\'où ?', de: 'Woher kommen Sie?', cat: 'presentation' },
-  // Famille
-  { fr: 'la famille', de: 'die Familie', cat: 'famille' },
-  { fr: 'le père', de: 'der Vater', cat: 'famille' },
-  { fr: 'la mère', de: 'die Mutter', cat: 'famille' },
-  { fr: 'le frère', de: 'der Bruder', cat: 'famille' },
-  { fr: 'la sœur', de: 'die Schwester', cat: 'famille' },
-  { fr: 'le fils', de: 'der Sohn', cat: 'famille' },
-  { fr: 'la fille', de: 'die Tochter', cat: 'famille' },
-  { fr: 'le mari', de: 'der Ehemann', cat: 'famille' },
-  { fr: 'la femme', de: 'die Ehefrau', cat: 'famille' },
-  { fr: 'les parents', de: 'die Eltern', cat: 'famille' },
-  { fr: 'les grands-parents', de: 'die Großeltern', cat: 'famille' },
-  { fr: 'le grand-père', de: 'der Großvater', cat: 'famille' },
-  { fr: 'la grand-mère', de: 'die Großmutter', cat: 'famille' },
-  { fr: 'l\'oncle', de: 'der Onkel', cat: 'famille' },
-  { fr: 'la tante', de: 'die Tante', cat: 'famille' },
-  { fr: 'le cousin / la cousine', de: 'der Cousin / die Cousine', cat: 'famille' },
-  // Description
-  { fr: 'grand(e)', de: 'groß', cat: 'description' },
-  { fr: 'petit(e)', de: 'klein', cat: 'description' },
-  { fr: 'beau / belle', de: 'schön', cat: 'description' },
-  { fr: 'brun(e)', de: 'brünett / dunkelhaarig', cat: 'description' },
-  { fr: 'blond(e)', de: 'blond', cat: 'description' },
-  { fr: 'les cheveux (m.)', de: 'die Haare', cat: 'description' },
-  { fr: 'les yeux (m.)', de: 'die Augen', cat: 'description' },
-  { fr: 'bleu(e)', de: 'blau', cat: 'description' },
-  { fr: 'vert(e)', de: 'grün', cat: 'description' },
-  { fr: 'marron', de: 'braun (Augen)', cat: 'description' },
-  { fr: 'sympa (sympathique)', de: 'sympathisch / nett', cat: 'description' },
-  { fr: 'sportif / sportive', de: 'sportlich', cat: 'description' },
-  { fr: 'sérieux / sérieuse', de: 'ernst / ernsthaft', cat: 'description' },
-  { fr: 'timide', de: 'schüchtern', cat: 'description' },
-  { fr: 'amusant(e)', de: 'lustig / amüsant', cat: 'description' },
-  { fr: 'intelligent(e)', de: 'intelligent / klug', cat: 'description' },
-  { fr: 'créatif / créative', de: 'kreativ', cat: 'description' },
-  // Professions
-  { fr: 'étudiant(e)', de: 'Student/in', cat: 'professions' },
-  { fr: 'professeur (m./f.)', de: 'Lehrer/in', cat: 'professions' },
-  { fr: 'médecin (m./f.)', de: 'Arzt / Ärztin', cat: 'professions' },
-  { fr: 'ingénieur(e)', de: 'Ingenieur/in', cat: 'professions' },
-  { fr: 'acteur / actrice', de: 'Schauspieler/in', cat: 'professions' },
-  { fr: 'journaliste (m./f.)', de: 'Journalist/in', cat: 'professions' },
-  { fr: 'photographe (m./f.)', de: 'Fotograf/in', cat: 'professions' },
-  { fr: 'cuisinier / cuisinière', de: 'Koch / Köchin', cat: 'professions' },
-  { fr: 'musicien / musicienne', de: 'Musiker/in', cat: 'professions' },
-  { fr: 'avocat(e)', de: 'Anwalt / Anwältin', cat: 'professions' },
-  { fr: 'infirmier / infirmière', de: 'Krankenpfleger/in', cat: 'professions' },
-  { fr: 'architecte (m./f.)', de: 'Architekt/in', cat: 'professions' },
-  // Lieux
-  { fr: 'la ville', de: 'die Stadt', cat: 'lieux' },
-  { fr: 'le quartier', de: 'das Viertel', cat: 'lieux' },
-  { fr: 'la rue', de: 'die Straße', cat: 'lieux' },
-  { fr: 'le boulevard', de: 'der Boulevard', cat: 'lieux' },
-  { fr: 'la place', de: 'der Platz', cat: 'lieux' },
-  { fr: 'le café', de: 'das Café', cat: 'lieux' },
-  { fr: 'le restaurant', de: 'das Restaurant', cat: 'lieux' },
-  { fr: 'le cinéma', de: 'das Kino', cat: 'lieux' },
-  { fr: 'le musée', de: 'das Museum', cat: 'lieux' },
-  { fr: 'la bibliothèque', de: 'die Bibliothek', cat: 'lieux' },
-  { fr: 'la gare', de: 'der Bahnhof', cat: 'lieux' },
-  { fr: 'l\'hôpital', de: 'das Krankenhaus', cat: 'lieux' },
-  { fr: 'la pharmacie', de: 'die Apotheke', cat: 'lieux' },
-  { fr: 'la boulangerie', de: 'die Bäckerei', cat: 'lieux' },
-  { fr: 'le marché', de: 'der Markt', cat: 'lieux' },
-  { fr: 'le pont', de: 'die Brücke', cat: 'lieux' },
-  { fr: 'la mairie', de: 'das Rathaus', cat: 'lieux' },
-  { fr: 'l\'église', de: 'die Kirche', cat: 'lieux' },
-  // Direction
-  { fr: 'tout droit', de: 'geradeaus', cat: 'direction' },
-  { fr: 'à gauche', de: 'links', cat: 'direction' },
-  { fr: 'à droite', de: 'rechts', cat: 'direction' },
-  { fr: 'tourner', de: 'abbiegen', cat: 'direction' },
-  { fr: 'prendre (la rue)', de: 'nehmen (die Straße)', cat: 'direction' },
-  { fr: 'traverser', de: 'überqueren', cat: 'direction' },
-  { fr: 'continuer', de: 'weitergehen', cat: 'direction' },
-  { fr: 'jusqu\'à', de: 'bis zu', cat: 'direction' },
-  { fr: 'en face de', de: 'gegenüber', cat: 'direction' },
-  { fr: 'à côté de', de: 'neben', cat: 'direction' },
-  { fr: 'près de', de: 'in der Nähe von', cat: 'direction' },
-  { fr: 'loin de', de: 'weit von', cat: 'direction' },
-  { fr: 'le carrefour', de: 'die Kreuzung', cat: 'direction' },
-  // Loisirs
-  { fr: 'le cinéma', de: 'das Kino', cat: 'loisirs' },
-  { fr: 'la musique', de: 'die Musik', cat: 'loisirs' },
-  { fr: 'le football', de: 'der Fußball', cat: 'loisirs' },
-  { fr: 'la natation', de: 'das Schwimmen', cat: 'loisirs' },
-  { fr: 'le vélo', de: 'das Fahrrad / Radfahren', cat: 'loisirs' },
-  { fr: 'la lecture', de: 'das Lesen', cat: 'loisirs' },
-  { fr: 'la danse', de: 'das Tanzen', cat: 'loisirs' },
-  { fr: 'le théâtre', de: 'das Theater', cat: 'loisirs' },
-  { fr: 'la peinture', de: 'die Malerei', cat: 'loisirs' },
-  { fr: 'les voyages', de: 'das Reisen', cat: 'loisirs' },
-  { fr: 'la cuisine', de: 'das Kochen', cat: 'loisirs' },
-  { fr: 'le sport', de: 'der Sport', cat: 'loisirs' },
-  { fr: 'une sortie', de: 'ein Ausflug', cat: 'loisirs' },
-  { fr: 'un concert', de: 'ein Konzert', cat: 'loisirs' },
-  { fr: 'une exposition', de: 'eine Ausstellung', cat: 'loisirs' },
-  // Temps & heure
-  { fr: 'lundi', de: 'Montag', cat: 'temps' },
-  { fr: 'mardi', de: 'Dienstag', cat: 'temps' },
-  { fr: 'mercredi', de: 'Mittwoch', cat: 'temps' },
-  { fr: 'jeudi', de: 'Donnerstag', cat: 'temps' },
-  { fr: 'vendredi', de: 'Freitag', cat: 'temps' },
-  { fr: 'samedi', de: 'Samstag', cat: 'temps' },
-  { fr: 'dimanche', de: 'Sonntag', cat: 'temps' },
-  { fr: 'le matin', de: 'der Morgen / am Morgen', cat: 'temps' },
-  { fr: 'l\'après-midi', de: 'der Nachmittag', cat: 'temps' },
-  { fr: 'le soir', de: 'der Abend', cat: 'temps' },
-  { fr: 'la nuit', de: 'die Nacht', cat: 'temps' },
-  { fr: 'aujourd\'hui', de: 'heute', cat: 'temps' },
-  { fr: 'demain', de: 'morgen', cat: 'temps' },
-  { fr: 'hier', de: 'gestern', cat: 'temps' },
-  { fr: 'janvier', de: 'Januar', cat: 'temps' },
-  { fr: 'février', de: 'Februar', cat: 'temps' },
-  { fr: 'mars', de: 'März', cat: 'temps' },
-  { fr: 'avril', de: 'April', cat: 'temps' },
-  { fr: 'mai', de: 'Mai', cat: 'temps' },
-  { fr: 'juin', de: 'Juni', cat: 'temps' },
-  { fr: 'juillet', de: 'Juli', cat: 'temps' },
-  { fr: 'août', de: 'August', cat: 'temps' },
-  { fr: 'septembre', de: 'September', cat: 'temps' },
-  { fr: 'octobre', de: 'Oktober', cat: 'temps' },
-  { fr: 'novembre', de: 'November', cat: 'temps' },
-  { fr: 'décembre', de: 'Dezember', cat: 'temps' },
-  // Objets de la classe
-  { fr: 'un cahier', de: 'ein Heft', cat: 'classe' },
-  { fr: 'une chaise', de: 'ein Stuhl', cat: 'classe' },
-  { fr: 'un crayon', de: 'ein Bleistift', cat: 'classe' },
-  { fr: 'un livre', de: 'ein Buch', cat: 'classe' },
-  { fr: 'un ordinateur', de: 'ein Computer', cat: 'classe' },
-  { fr: 'un smartphone', de: 'ein Smartphone', cat: 'classe' },
-  { fr: 'un stylo', de: 'ein Kugelschreiber', cat: 'classe' },
-  { fr: 'une table', de: 'ein Tisch', cat: 'classe' },
-  { fr: 'un tableau', de: 'eine Tafel', cat: 'classe' },
-  { fr: 'une tablette', de: 'ein Tablet', cat: 'classe' },
-  // Nombres (just key ones)
-  { fr: 'zéro', de: 'null', cat: 'nombres' },
-  { fr: 'un / une', de: 'eins/ein', cat: 'nombres' },
-  { fr: 'deux', de: 'zwei', cat: 'nombres' },
-  { fr: 'trois', de: 'drei', cat: 'nombres' },
-  { fr: 'quatre', de: 'vier', cat: 'nombres' },
-  { fr: 'cinq', de: 'fünf', cat: 'nombres' },
-  { fr: 'six', de: 'sechs', cat: 'nombres' },
-  { fr: 'sept', de: 'sieben', cat: 'nombres' },
-  { fr: 'huit', de: 'acht', cat: 'nombres' },
-  { fr: 'neuf', de: 'neun', cat: 'nombres' },
-  { fr: 'dix', de: 'zehn', cat: 'nombres' },
-  { fr: 'onze', de: 'elf', cat: 'nombres' },
-  { fr: 'douze', de: 'zwölf', cat: 'nombres' },
-  { fr: 'vingt', de: 'zwanzig', cat: 'nombres' },
-  { fr: 'trente', de: 'dreißig', cat: 'nombres' },
-  { fr: 'quarante', de: 'vierzig', cat: 'nombres' },
-  { fr: 'cinquante', de: 'fünfzig', cat: 'nombres' },
-  { fr: 'soixante', de: 'sechzig', cat: 'nombres' },
-  { fr: 'soixante-dix', de: 'siebzig', cat: 'nombres' },
-  { fr: 'quatre-vingts', de: 'achtzig', cat: 'nombres' },
-  { fr: 'quatre-vingt-dix', de: 'neunzig', cat: 'nombres' },
-  { fr: 'cent', de: 'hundert', cat: 'nombres' },
-  { fr: 'mille', de: 'tausend', cat: 'nombres' },
+"use strict";
+/* ============ DATEN ============ */
+const V=[
+{f:"parler",de:"sprechen",g:"er",p:["parle","parles","parle","parlons","parlez","parlent"],pp:"parlé",aux:"h",imp:["parle","parlons","parlez"],dp:["spreche","sprichst","spricht","sprechen","sprecht","sprechen"],dpp:"gesprochen",da:"h",di:"sprechen",dimp:["Sprich","Sprechen wir","Sprecht"]},
+{f:"étudier",de:"studieren, lernen",g:"er",p:["étudie","étudies","étudie","étudions","étudiez","étudient"],pp:"étudié",aux:"h",imp:["étudie","étudions","étudiez"],dp:["studiere","studierst","studiert","studieren","studiert","studieren"],dpp:"studiert",da:"h",di:"studieren",dimp:["Studier","Studieren wir","Studiert"]},
+{f:"se coucher",de:"ins Bett gehen",g:"er",refl:true,inf:"coucher",p:["couche","couches","couche","couchons","couchez","couchent"],pp:"couché",aux:"e",imp:["couche","couchons","couchez"],dp:["gehe| ins Bett","gehst| ins Bett","geht| ins Bett","gehen| ins Bett","geht| ins Bett","gehen| ins Bett"],dpp:"ins Bett gegangen",da:"s",di:"ins Bett gehen",dimp:["Geh| ins Bett","Gehen wir| ins Bett","Geht| ins Bett"]},
+{f:"acheter",de:"kaufen",g:"erX",note:"e → è: j'achète",p:["achète","achètes","achète","achetons","achetez","achètent"],pp:"acheté",aux:"h",imp:["achète","achetons","achetez"],dp:["kaufe","kaufst","kauft","kaufen","kauft","kaufen"],dpp:"gekauft",da:"h",di:"kaufen",dimp:["Kauf","Kaufen wir","Kauft"]},
+{f:"appeler",de:"anrufen, nennen",g:"erX",note:"l → ll: j'appelle",p:["appelle","appelles","appelle","appelons","appelez","appellent"],pp:"appelé",aux:"h",imp:["appelle","appelons","appelez"],dp:["rufe| an","rufst| an","ruft| an","rufen| an","ruft| an","rufen| an"],dpp:"angerufen",da:"h",di:"anrufen",dimp:["Ruf| an","Rufen wir| an","Ruft| an"]},
+{f:"manger",de:"essen",g:"erX",note:"nous mangeons (-ge-)",p:["mange","manges","mange","mangeons","mangez","mangent"],pp:"mangé",aux:"h",imp:["mange","mangeons","mangez"],dp:["esse","isst","isst","essen","esst","essen"],dpp:"gegessen",da:"h",di:"essen",dimp:["Iss","Essen wir","Esst"]},
+{f:"payer",de:"(be)zahlen",g:"erX",note:"y → i: je paie (auch: je paye)",p:["paie","paies","paie","payons","payez","paient"],alt:{0:"paye",1:"payes",2:"paye",5:"payent"},pp:"payé",aux:"h",imp:["paie","payons","payez"],altImp:{0:"paye"},dp:["bezahle","bezahlst","bezahlt","bezahlen","bezahlt","bezahlen"],dpp:"bezahlt",da:"h",di:"bezahlen",dimp:["Bezahl","Bezahlen wir","Bezahlt"]},
+{f:"commencer",de:"anfangen",g:"erX",note:"c → ç: nous commençons",p:["commence","commences","commence","commençons","commencez","commencent"],pp:"commencé",aux:"h",imp:["commence","commençons","commencez"],dp:["fange| an","fängst| an","fängt| an","fangen| an","fangt| an","fangen| an"],dpp:"angefangen",da:"h",di:"anfangen",dimp:["Fang| an","Fangen wir| an","Fangt| an"]},
+{f:"préférer",de:"bevorzugen",g:"erX",note:"é → è: je préfère",p:["préfère","préfères","préfère","préférons","préférez","préfèrent"],pp:"préféré",aux:"h",imp:["préfère","préférons","préférez"],dp:["bevorzuge","bevorzugst","bevorzugt","bevorzugen","bevorzugt","bevorzugen"],dpp:"bevorzugt",da:"h",di:"bevorzugen",dimp:["Bevorzuge","Bevorzugen wir","Bevorzugt"]},
+{f:"se lever",de:"aufstehen",g:"erX",refl:true,inf:"lever",note:"e → è: je me lève",p:["lève","lèves","lève","levons","levez","lèvent"],pp:"levé",aux:"e",imp:["lève","levons","levez"],dp:["stehe| auf","stehst| auf","steht| auf","stehen| auf","steht| auf","stehen| auf"],dpp:"aufgestanden",da:"s",di:"aufstehen",dimp:["Steh| auf","Stehen wir| auf","Steht| auf"]},
+{f:"finir",de:"beenden",g:"ir",p:["finis","finis","finit","finissons","finissez","finissent"],pp:"fini",aux:"h",imp:["finis","finissons","finissez"],dp:["beende","beendest","beendet","beenden","beendet","beenden"],dpp:"beendet",da:"h",di:"beenden",dimp:["Beende","Beenden wir","Beendet"]},
+{f:"entendre",de:"hören",g:"re",p:["entends","entends","entend","entendons","entendez","entendent"],pp:"entendu",aux:"h",imp:["entends","entendons","entendez"],dp:["höre","hörst","hört","hören","hört","hören"],dpp:"gehört",da:"h",di:"hören",dimp:["Hör","Hören wir","Hört"]},
+{f:"répondre",de:"antworten",g:"re",p:["réponds","réponds","répond","répondons","répondez","répondent"],pp:"répondu",aux:"h",imp:["réponds","répondons","répondez"],dp:["antworte","antwortest","antwortet","antworten","antwortet","antworten"],dpp:"geantwortet",da:"h",di:"antworten",dimp:["Antworte","Antworten wir","Antwortet"]},
+{f:"aller",de:"gehen",g:"irr",p:["vais","vas","va","allons","allez","vont"],pp:"allé",aux:"e",imp:["va","allons","allez"],dp:["gehe","gehst","geht","gehen","geht","gehen"],dpp:"gegangen",da:"s",di:"gehen",dimp:["Geh","Gehen wir","Geht"]},
+{f:"venir",de:"kommen",g:"irr",p:["viens","viens","vient","venons","venez","viennent"],pp:"venu",aux:"e",imp:["viens","venons","venez"],dp:["komme","kommst","kommt","kommen","kommt","kommen"],dpp:"gekommen",da:"s",di:"kommen",dimp:["Komm","Kommen wir","Kommt"]},
+{f:"partir",de:"abreisen, weggehen",g:"irr",p:["pars","pars","part","partons","partez","partent"],pp:"parti",aux:"e",imp:["pars","partons","partez"],dp:["reise| ab","reist| ab","reist| ab","reisen| ab","reist| ab","reisen| ab"],dpp:"abgereist",da:"s",di:"abreisen",dimp:["Reise| ab","Reisen wir| ab","Reist| ab"]},
+{f:"dormir",de:"schlafen",g:"irr",p:["dors","dors","dort","dormons","dormez","dorment"],pp:"dormi",aux:"h",imp:["dors","dormons","dormez"],dp:["schlafe","schläfst","schläft","schlafen","schlaft","schlafen"],dpp:"geschlafen",da:"h",di:"schlafen",dimp:["Schlaf","Schlafen wir","Schlaft"]},
+{f:"ouvrir",de:"öffnen",g:"irr",note:"konjugiert wie -er-Verb",p:["ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],pp:"ouvert",aux:"h",imp:["ouvre","ouvrons","ouvrez"],dp:["öffne","öffnest","öffnet","öffnen","öffnet","öffnen"],dpp:"geöffnet",da:"h",di:"öffnen",dimp:["Öffne","Öffnen wir","Öffnet"]},
+{f:"apprendre",de:"lernen",g:"irr",p:["apprends","apprends","apprend","apprenons","apprenez","apprennent"],pp:"appris",aux:"h",imp:["apprends","apprenons","apprenez"],dp:["lerne","lernst","lernt","lernen","lernt","lernen"],dpp:"gelernt",da:"h",di:"lernen",dimp:["Lern","Lernen wir","Lernt"]},
+{f:"comprendre",de:"verstehen",g:"irr",p:["comprends","comprends","comprend","comprenons","comprenez","comprennent"],pp:"compris",aux:"h",imp:["comprends","comprenons","comprenez"],dp:["verstehe","verstehst","versteht","verstehen","versteht","verstehen"],dpp:"verstanden",da:"h",di:"verstehen",dimp:["Versteh","Verstehen wir","Versteht"]},
+{f:"mettre",de:"legen, stellen, anziehen",g:"irr",p:["mets","mets","met","mettons","mettez","mettent"],pp:"mis",aux:"h",imp:["mets","mettons","mettez"],dp:["lege","legst","legt","legen","legt","legen"],dpp:"gelegt",da:"h",di:"legen",dimp:["Leg","Legen wir","Legt"]},
+{f:"dire",de:"sagen",g:"irr",p:["dis","dis","dit","disons","dites","disent"],pp:"dit",aux:"h",imp:["dis","disons","dites"],dp:["sage","sagst","sagt","sagen","sagt","sagen"],dpp:"gesagt",da:"h",di:"sagen",dimp:["Sag","Sagen wir","Sagt"]},
+{f:"écrire",de:"schreiben",g:"irr",p:["écris","écris","écrit","écrivons","écrivez","écrivent"],pp:"écrit",aux:"h",imp:["écris","écrivons","écrivez"],dp:["schreibe","schreibst","schreibt","schreiben","schreibt","schreiben"],dpp:"geschrieben",da:"h",di:"schreiben",dimp:["Schreib","Schreiben wir","Schreibt"]},
+{f:"faire",de:"machen, tun",g:"irr",p:["fais","fais","fait","faisons","faites","font"],pp:"fait",aux:"h",imp:["fais","faisons","faites"],dp:["mache","machst","macht","machen","macht","machen"],dpp:"gemacht",da:"h",di:"machen",dimp:["Mach","Machen wir","Macht"]},
+{f:"voir",de:"sehen",g:"irr",p:["vois","vois","voit","voyons","voyez","voient"],pp:"vu",aux:"h",imp:["vois","voyons","voyez"],dp:["sehe","siehst","sieht","sehen","seht","sehen"],dpp:"gesehen",da:"h",di:"sehen",dimp:["Sieh","Sehen wir","Seht"]},
+{f:"avoir",de:"haben",g:"irr",p:["ai","as","a","avons","avez","ont"],pp:"eu",aux:"h",imp:["aie","ayons","ayez"],dp:["habe","hast","hat","haben","habt","haben"],dpp:"gehabt",da:"h",di:"haben",dimp:["Hab","Haben wir","Habt"]},
+{f:"être",de:"sein",g:"irr",p:["suis","es","est","sommes","êtes","sont"],pp:"été",aux:"h",imp:["sois","soyons","soyez"],dp:["bin","bist","ist","sind","seid","sind"],dpp:"gewesen",da:"s",di:"sein",dimp:["Sei","Seien wir","Seid"]},
+{f:"connaître",de:"kennen",g:"irr",p:["connais","connais","connaît","connaissons","connaissez","connaissent"],pp:"connu",aux:"h",imp:["connais","connaissons","connaissez"],impQ:false,impNote:"Imperativ ungebräuchlich",dp:["kenne","kennst","kennt","kennen","kennt","kennen"],dpp:"gekannt",da:"h",di:"kennen",dimp:null},
+{f:"savoir",de:"wissen, können",g:"irr",p:["sais","sais","sait","savons","savez","savent"],pp:"su",aux:"h",imp:["sache","sachons","sachez"],impQ:false,impNote:"Sonderformen, selten",dp:["weiß","weißt","weiß","wissen","wisst","wissen"],dpp:"gewusst",da:"h",di:"wissen",dimp:null},
+{f:"devoir",de:"müssen",g:"irr",p:["dois","dois","doit","devons","devez","doivent"],pp:"dû",aux:"h",imp:null,impQ:false,impNote:"kein Imperativ",dp:["muss","musst","muss","müssen","müsst","müssen"],dpp:"gemusst",da:"h",di:"müssen",dimp:null},
+{f:"vouloir",de:"wollen",g:"irr",p:["veux","veux","veut","voulons","voulez","veulent"],pp:"voulu",aux:"h",imp:["veuille","veuillons","veuillez"],impQ:false,impNote:"fast nur „veuillez“ (höfliche Bitte)",dp:["will","willst","will","wollen","wollt","wollen"],dpp:"gewollt",da:"h",di:"wollen",dimp:null},
+{f:"pouvoir",de:"können, dürfen",g:"irr",p:["peux","peux","peut","pouvons","pouvez","peuvent"],pp:"pu",aux:"h",imp:null,impQ:false,impNote:"kein Imperativ",dp:["kann","kannst","kann","können","könnt","können"],dpp:"gekonnt",da:"h",di:"können",dimp:null},
+{f:"pleuvoir",de:"regnen",g:"irr",impers:true,p:[null,null,"pleut",null,null,null],pp:"plu",aux:"h",imp:null,impQ:false,impNote:"unpersönlich: nur „il pleut“",dp:[null,null,"regnet",null,null,null],dpp:"geregnet",da:"h",di:"regnen",dimp:null}
 ];
 
-let currentCat = 'all';
+const GROUPS=[["er","Regelmäßige Verben auf -er"],["erX","Verben auf -er mit Besonderheiten"],["ir","Regelmäßige Verben auf -ir"],["re","Regelmäßige Verben auf -re"],["irr","Unregelmäßige Verben"]];
+const AUXC={h:["ai","as","a","avons","avez","ont"],e:["suis","es","est","sommes","êtes","sont"]};
+const ALLER=["vais","vas","va","allons","allez","vont"];
+const REFL=["me","te","se","nous","vous","se"];
+const SUBJ=["je","tu","il/elle","nous","vous","ils/elles"];
+const AGRTAB=["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"];
+const HAB=["habe","hast","hat","haben","habt","haben"],SEIN=["bin","bist","ist","sind","seid","sind"],WERD=["werde","wirst","wird","werden","werdet","werden"];
+const PERSONS=[
+ {d:"ich",dl:"ich",i:0,s:["je"],agr:["(e)"]},
+ {d:"du",dl:"du",i:1,s:["tu"],agr:["(e)"]},
+ {d:"er",dl:"er",i:2,s:["il"],agr:[""]},
+ {d:"sie",dl:"sie (Sg.)",i:2,s:["elle"],agr:["e"]},
+ {d:"wir",dl:"wir",i:3,s:["nous"],agr:["(e)s"]},
+ {d:"ihr",dl:"ihr",i:4,s:["vous"],agr:["(e)(s)"]},
+ {d:"sie",dl:"sie (Pl.)",i:5,s:["ils","elles"],agr:["s","es"]}
+];
+const IMPP=[["du",0,"toi","te"],["wir",1,"nous","nous"],["ihr",2,"vous","vous"]];
+const TNAMES={pres:"Présent",pc:"Passé composé",fp:"Futur proche",imp:"Impératif"};
 
-function renderVocab(data) {
-  const grid = document.getElementById('vocabGrid');
-  grid.innerHTML = '';
-  data.forEach((item, i) => {
-    const div = document.createElement('div');
-    div.className = 'vocab-item';
-    div.dataset.cat = item.cat;
-    div.innerHTML = `<span class="hint">klicken</span><div class="fr">${item.fr}</div><div class="de">${item.de}</div>`;
-    div.addEventListener('click', () => {
-      div.classList.toggle('revealed');
-      div.querySelector('.hint').textContent = div.classList.contains('revealed') ? '✓' : 'klicken';
+/* ============ FRANZÖSISCH-GENERATOR ============ */
+const VOW="aàâäeéèêëiîïoôöuùûüh";
+function joinF(words){
+  words=words.filter(Boolean); let s="";
+  for(let i=0;i<words.length;i++){
+    const w=words[i],nx=words[i+1],lw=w.toLowerCase();
+    if(nx&&["je","ne","me","te","se"].includes(lw)&&VOW.includes(nx[0].toLowerCase())){
+      s+=(lw==="je"?"j'":lw[0]+"'");
+    }else{ s+=w+(i<words.length-1?" ":""); }
+  }
+  return s;
+}
+function agrPP(pp,a){return pp+(a||"");}
+function frForm(v,tense,i,neg,agr){
+  const w=[];
+  if(tense==="pres"){
+    if(neg)w.push("ne"); if(v.refl)w.push(REFL[i]); w.push(v.p[i]); if(neg)w.push("pas");
+  }else if(tense==="pc"){
+    if(neg)w.push("ne");
+    if(v.refl){w.push(REFL[i],AUXC.e[i]);}else{w.push(AUXC[v.aux][i]);}
+    if(neg)w.push("pas");
+    w.push(agrPP(v.pp,(v.aux==="e")?agr:""));
+  }else if(tense==="fp"){
+    if(neg)w.push("ne"); w.push(ALLER[i]); if(neg)w.push("pas");
+    if(v.refl)w.push(REFL[i]); w.push(v.inf||v.f);
+  }
+  return w;
+}
+function frImp(v,j,neg){
+  if(!v.imp)return null;
+  const base=v.imp[j];
+  if(v.refl){ return neg? "Ne "+IMPP[j][3]+" "+base+" pas !" : cap(base)+"-"+IMPP[j][2]+" !"; }
+  return neg? "Ne "+base+" pas !" : cap(base)+" !";
+}
+function frSent(v,tense,pi,neg){
+  const P=PERSONS[pi];
+  return P.s.map((subj,k)=>joinF([subj,...frForm(v,tense,P.i,neg,P.agr[k]||P.agr[0])]));
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+/* ============ DEUTSCH-GENERATOR ============ */
+function deTpl(t,neg){ return t.includes("|") ? t.replace("|",neg?" nicht":"") : t+(neg?" nicht":""); }
+function deSent(v,tense,pi,neg){
+  if(v.impers){
+    if(tense==="pres")return "Es regnet"+(neg?" nicht":"")+".";
+    if(tense==="pc")return "Es hat "+(neg?"nicht ":"")+"geregnet.";
+    return "Es wird "+(neg?"nicht ":"gleich ")+"regnen.";
+  }
+  const P=PERSONS[pi], s=cap(P.d);
+  if(tense==="pres")return s+" "+deTpl(v.dp[P.i],neg)+".";
+  if(tense==="pc"){const ax=(v.da==="h"?HAB:SEIN)[P.i];return s+" "+ax+(neg?" nicht":"")+" "+v.dpp+".";}
+  if(tense==="fp")return s+" "+WERD[P.i]+(neg?" nicht ":" gleich ")+v.di+".";
+}
+function deImp(v,j,neg){ return v.dimp? deTpl(v.dimp[j],neg)+"!" : null; }
+
+/* ============ ANTWORT-PRÜFUNG ============ */
+function normA(s){return s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[!?.,;:]/g,"").replace(/-/g," ").replace(/\s+/g," ").replace(/'\s+/g,"'").replace(/œ/g,"oe").trim();}
+function deacc(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"");}
+function canonRx(c,da){
+  let n=normA(c).replace(/\(([a-z])\)/g,"§$1");
+  if(da)n=deacc(n);
+  n=n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/§([a-z])/g,"$1?");
+  return new RegExp("^"+n+"$");
+}
+function checkAns(user,canons){
+  const u=normA(user).replace(/[()]/g,""), ud=deacc(u);
+  for(const c of canons){ if(canonRx(c,false).test(u))return "ok"; }
+  for(const c of canons){ if(canonRx(c,true).test(ud))return "acc"; }
+  return "no";
+}
+
+/* ============ FEHLER-KARTEI ============ */
+let ERR=[];
+function addErr(tag,task,sol,user){
+  ERR.push({tag,task,sol,user:(user||"").trim()});
+  document.getElementById("errN").textContent=ERR.length;
+}
+function renderErrors(){
+  const el=document.getElementById("errList");
+  document.getElementById("errN").textContent=ERR.length;
+  if(!ERR.length){el.innerHTML="<div class='card'><p class='hint' style='margin:0'>Noch keine Fehler in dieser Session — weiter so.</p></div>";return;}
+  el.innerHTML=ERR.map((e,i)=>
+    "<div class='ecard' id='ec"+i+"' onclick=\"this.classList.toggle('open')\">"+
+    "<button class='erm' onclick=\"event.stopPropagation();errRemove("+i+")\">✕ entfernen</button>"+
+    "<div class='etag'>"+e.tag+"</div>"+
+    "<div class='etask'>"+e.task+"</div>"+
+    (e.user?"<div class='euser'>Deine Antwort: "+esc(e.user)+"</div>":"")+
+    "<div class='esol'>"+e.sol+"</div>"+
+    "<div class='ehint'>Klicken zum Auf-/Zudecken</div>"+
+    "</div>").join("");
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);}
+function errRemove(i){ERR.splice(i,1);renderErrors();}
+function errClear(){ERR=[];renderErrors();}
+function errToggleAll(){
+  const cards=[...document.querySelectorAll("#errList .ecard")];
+  const anyClosed=cards.some(c=>!c.classList.contains("open"));
+  cards.forEach(c=>c.classList.toggle("open",anyClosed));
+}
+
+/* ============ TABS ============ */
+function showTab(t){
+  for(const x of ["u","q","t","f"]){
+    document.getElementById("sec"+x.toUpperCase()).style.display=(x===t)?"":"none";
+    document.getElementById("tab"+x.toUpperCase()).classList.toggle("active",x===t);
+  }
+  if(t==="f")renderErrors();
+  const h=HASH[t]; if(location.hash!=="#"+h) history.replaceState(null,"","#"+h);
+}
+const HASH={u:"verben",q:"saetze",t:"tabelle",f:"fehler"};
+function tabFromHash(){const k=Object.keys(HASH).find(k=>"#"+HASH[k]===location.hash); if(k)showTab(k);}
+window.addEventListener("hashchange",tabFromHash);
+
+/* ============ ÜBERSICHT ============ */
+function detailHTML(v){
+  let h="";
+  if(v.note)h+="<p class='note'>Besonderheit: "+v.note+"</p>";
+  if(v.impers){
+    h+="<div class='tscroll'><table><tr><th></th><th>Présent</th><th>Passé composé</th><th>Futur proche</th></tr>";
+    h+="<tr><td class='subj'>il</td><td>il pleut</td><td>il a plu</td><td>il va pleuvoir</td></tr>";
+    h+="<tr class='neg-row'><td>verneint</td><td>il ne pleut pas</td><td>il n'a pas plu</td><td>il ne va pas pleuvoir</td></tr></table></div>";
+    h+="<p class='note'>"+v.impNote+"</p>";
+    return h;
+  }
+  h+="<div class='tscroll'><table><tr><th></th><th>Présent</th><th>Passé composé</th><th>Futur proche</th></tr>";
+  for(let i=0;i<6;i++){
+    const pr=joinF([SUBJ[i].split("/")[0],...frForm(v,"pres",i,false)]);
+    const pc=joinF([SUBJ[i].split("/")[0],...frForm(v,"pc",i,false,AGRTAB[i])]);
+    const fp=joinF([SUBJ[i].split("/")[0],...frForm(v,"fp",i,false)]);
+    h+="<tr><td class='subj'>"+SUBJ[i]+"</td><td>"+pr+"</td><td>"+pc+"</td><td>"+fp+"</td></tr>";
+  }
+  const nPr=joinF(["je",...frForm(v,"pres",0,true)]),
+        nPc=joinF(["je",...frForm(v,"pc",0,true,"(e)")]),
+        nFp=joinF(["je",...frForm(v,"fp",0,true)]);
+  h+="<tr class='neg-row'><td>verneint</td><td>"+nPr+"</td><td>"+nPc+"</td><td>"+nFp+"</td></tr></table></div>";
+  if(v.imp){
+    h+="<div class='tscroll'><table><tr><th>Impératif</th><th>(tu)</th><th>(nous)</th><th>(vous)</th></tr>";
+    h+="<tr><td>bejaht</td><td>"+frImp(v,0,false)+"</td><td>"+frImp(v,1,false)+"</td><td>"+frImp(v,2,false)+"</td></tr>";
+    h+="<tr class='neg-row'><td>verneint</td><td>"+frImp(v,0,true)+"</td><td>"+frImp(v,1,true)+"</td><td>"+frImp(v,2,true)+"</td></tr></table></div>";
+    if(v.impNote)h+="<p class='note'>Imperativ: "+v.impNote+"</p>";
+  }else{
+    h+="<p class='note'>Imperativ: "+(v.impNote||"–")+"</p>";
+  }
+  h+="<p class='hint'>Passé composé mit <b>"+(v.refl?"être (reflexiv)":(v.aux==="e"?"être":"avoir"))+"</b>"+((v.aux==="e")?" – Partizip wird angeglichen":"")+".</p>";
+  return h;
+}
+function renderOverview(){
+  const sec=document.getElementById("secU");
+  let h="";
+  for(const [g,title] of GROUPS){
+    const verbs=V.filter(v=>v.g===g);
+    if(!verbs.length)continue;
+    h+="<h2>"+title+" <span class='hint'>("+verbs.length+")</span></h2><div class='grid'>";
+    verbs.forEach(v=>{
+      const id="d_"+v.f.replace(/[^a-z]/g,"_");
+      h+="<div class='vcard' onclick=\"toggleDetail('"+id+"')\"><b>"+v.f+"</b><span>"+v.de+"</span>"+(v.note?"<i>"+v.note+"</i>":"")+"</div>";
+      h+="<div class='detail' id='"+id+"'>"+detailHTML(v)+"</div>";
     });
-    grid.appendChild(div);
+    h+="</div>";
+  }
+  sec.innerHTML="<div class='card'><p class='hint' style='margin:0'>Auf ein Verb klicken, um alle Formen (inkl. Verneinung) zu sehen.</p></div>"+h;
+}
+function toggleDetail(id){document.getElementById(id).classList.toggle("open");}
+
+/* ============ SATZ-QUIZ ============ */
+let Q=null, qStats={ok:0,acc:0,no:0}, qDone=false;
+function qPool(){
+  const scope=document.getElementById("qScope").value;
+  return V.filter(v=>scope==="all"||(scope==="irr"?v.g==="irr":v.g!=="irr"));
+}
+function qTenses(){return [...document.querySelectorAll(".qt:checked")].map(c=>c.value);}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function qNext(){
+  const pool=qPool(), tenses=qTenses();
+  if(!pool.length||!tenses.length){document.getElementById("qDe").textContent="Bitte mindestens eine Zeit und Verbgruppe wählen.";return;}
+  const negOn=document.getElementById("qNeg").checked;
+  for(let tries=0;tries<60;tries++){
+    const v=rnd(pool); let t=rnd(tenses);
+    if(t==="imp"&&(v.impQ===false||!v.imp||v.impers))continue;
+    const neg=negOn&&Math.random()<0.35;
+    let de,canons,chips=[],sol;
+    if(t==="imp"){
+      const j=Math.floor(Math.random()*3);
+      de=deImp(v,j,neg); if(!de)continue;
+      sol=frImp(v,j,neg); canons=[sol];
+      if(v.altImp&&v.altImp[j]!==undefined&&!v.refl)canons.push(neg?"Ne "+v.altImp[j]+" pas !":v.altImp[j]+" !");
+      chips=["Impératif","("+IMPP[j][0]+")"];
+    }else{
+      let pi=v.impers?2:Math.floor(Math.random()*7);
+      if(v.impers)pi=2;
+      de=deSent(v,t,pi,neg);
+      if(v.impers){canons=[joinF(["il",...frForm(v,t,2,neg,"")])];sol=canons[0];}
+      else{
+        const P=PERSONS[pi];
+        canons=frSent(v,t,pi,neg);
+        if(v.alt&&t==="pres"&&v.alt[P.i]!==undefined){
+          P.s.forEach((subj,k)=>{const w=[];if(neg)w.push("ne");if(v.refl)w.push(REFL[P.i]);w.push(v.alt[P.i]);if(neg)w.push("pas");canons.push(joinF([subj,...w]));});
+        }
+        sol=frSent(v,t,pi,neg).join("  /  ");
+      }
+      chips=[TNAMES[t], v.impers?"(es)":"("+PERSONS[pi].dl+")"];
+    }
+    Q={v,t,de,canons,sol,neg,chips};
+    break;
+  }
+  if(!Q)return;
+  qDone=false;
+  document.getElementById("qDe").textContent=Q.de;
+  document.getElementById("qChips").innerHTML=Q.chips.map(c=>"<span class='chip'>"+c+"</span>").join("")+(Q.neg?"<span class='chip neg'>verneint</span>":"");
+  document.getElementById("qHint").textContent="Verb: "+Q.v.f+" ("+Q.v.de+")";
+  const inp=document.getElementById("qIn");
+  inp.value="";inp.className="";inp.focus();
+  const fb=document.getElementById("qFb");fb.className="fb";fb.textContent="";
+  document.getElementById("qCheck").textContent="Prüfen ⏎";
+}
+function qErrTag(){return Q.chips.join(" ")+(Q.neg?" · verneint":"")+" · "+Q.v.f;}
+function qCheck(){
+  if(!Q)return;
+  if(qDone){qNext();return;}
+  const inp=document.getElementById("qIn"), fb=document.getElementById("qFb");
+  const r=checkAns(inp.value,Q.canons);
+  inp.className=r;
+  if(r==="ok"){fb.className="fb ok";fb.textContent="Richtig — "+Q.sol;qStats.ok++;}
+  else if(r==="acc"){fb.className="fb acc";fb.textContent="Fast! Achte auf die Akzente: "+Q.sol;qStats.acc++;}
+  else {fb.className="fb no";fb.textContent="Richtig wäre: "+Q.sol;qStats.no++;addErr(qErrTag(),Q.de,Q.sol,inp.value);}
+  qDone=true;
+  document.getElementById("qCheck").textContent="Weiter ⏎";
+  qScoreShow();
+}
+function qShow(){
+  if(!Q)return;
+  const fb=document.getElementById("qFb");
+  fb.className="fb acc";fb.textContent="Lösung: "+Q.sol;
+  if(!qDone)addErr(qErrTag(),Q.de,Q.sol,"");
+  qDone=true;document.getElementById("qCheck").textContent="Weiter ⏎";
+}
+function qScoreShow(){
+  const s=qStats;document.getElementById("qScore").textContent="Runde: "+(s.ok+s.acc+s.no)+" Sätze · "+s.ok+" richtig · "+s.acc+" fast · "+s.no+" daneben";
+}
+
+/* ============ TABELLEN-QUIZ ============ */
+let lastInput=null, tDone=false;
+function tInit(){
+  const sel=document.getElementById("tSel");
+  sel.innerHTML=V.map((v,i)=>"<option value='"+i+"'>"+v.f+" – "+v.de+"</option>").join("");
+  tRender();
+}
+function tRandom(){
+  document.getElementById("tSel").value=Math.floor(Math.random()*V.length);
+  tRender();
+}
+function tParts(){return [...document.querySelectorAll(".tt:checked")].map(c=>c.value);}
+function tCanon(v,tense,i){ return joinF(frForm(v,tense,i,false,"")); }
+function tCurVerb(){return V[+document.getElementById("tSel").value];}
+function tRender(){
+  const v=tCurVerb(), parts=tParts();
+  const body=document.getElementById("tBody");
+  document.getElementById("tScore").textContent="";
+  let h="<div class='card'><h2 style='margin-top:0'>"+v.f+" <span class='hint'>("+v.de+")</span>"+(v.note?" <span class='note'>· "+v.note+"</span>":"")+"</h2>";
+  if(!parts.length){ body.innerHTML=h+"<p class='hint'>Bitte oben mindestens eine Zeitform auswählen.</p></div>"; return; }
+  const cols=[];
+  if(parts.includes("pres"))cols.push(["pres","Présent"]);
+  if(parts.includes("fp"))cols.push(["fp","Futur proche"]);
+  if(cols.length){
+    h+="<div class='tscroll'><table><tr><th></th>"+cols.map(c=>"<th>"+c[1]+"</th>").join("")+"</tr>";
+    const rows=v.impers?[2]:[0,1,2,3,4,5];
+    for(const i of rows){
+      h+="<tr><td class='subj'>"+(v.impers?"il":SUBJ[i]+(v.refl?" …":""))+"</td>";
+      for(const [tense] of cols){
+        const canon=tCanon(v,tense,i);
+        const alt=(tense==="pres"&&v.alt&&v.alt[i]!==undefined)?v.alt[i]:null;
+        h+="<td><input type='text' data-c=\""+canon+"\""+(alt?" data-a=\""+alt+"\"":"")+" data-q=\""+v.f+" · "+TNAMES[tense]+" ("+(v.impers?"il":SUBJ[i])+")\"><span class='sol'></span></td>";
+      }
+      h+="</tr>";
+    }
+    h+="</table></div>";
+  }
+  if(parts.includes("pc")){
+    h+="<h3>Passé composé</h3>";
+    h+="<div class='pcrow'><span class='lbl'>Hilfsverb:</span>"+
+       "<div class='auxpick' id='auxPick' data-sel=''>"+
+       "<button type='button' data-v='h' onclick='auxChoose(this)'>avoir</button>"+
+       "<button type='button' data-v='e' onclick='auxChoose(this)'>être</button>"+
+       "</div>"+
+       "<span class='lbl'>Participe passé:</span>"+
+       "<span class='in'><input type='text' id='ppIn' data-c=\""+v.pp+"\" data-q=\""+v.f+" · Participe passé\" placeholder='Partizip …'><span class='sol'></span></span>"+
+       "</div>";
+    h+="<p class='hint' id='pcEx'></p>";
+  }
+  if(parts.includes("imp")){
+    if(v.imp&&!v.impers){
+      h+="<h3>Impératif</h3><div class='tscroll'><table><tr><th>(tu)</th><th>(nous)</th><th>(vous)</th></tr><tr>";
+      for(let j=0;j<3;j++){
+        h+="<td><input type='text' data-c=\""+frImp(v,j,false)+"\""+(v.altImp&&v.altImp[j]!==undefined&&!v.refl?" data-a=\""+v.altImp[j]+" !\"":"")+" data-q=\""+v.f+" · Impératif ("+IMPP[j][0]+")\"><span class='sol'></span></td>";
+      }
+      h+="</tr></table></div>";
+      if(v.impNote)h+="<p class='note'>Imperativ: "+v.impNote+"</p>";
+    }else{
+      h+="<p class='note'>Imperativ: "+(v.impNote||"–")+"</p>";
+    }
+  }
+  if(v.impers)h+="<p class='note'>"+v.impNote+"</p>";
+  h+="</div>";
+  body.innerHTML=h; tDone=false; tWire();
+}
+function auxChoose(btn){
+  const pick=btn.parentElement;
+  pick.dataset.sel=btn.dataset.v;
+  pick.querySelectorAll("button").forEach(b=>{b.className=(b===btn)?"sel":"";});
+}
+function tWire(){
+  document.querySelectorAll("#tBody input").forEach(inp=>{
+    inp.addEventListener("focus",()=>{lastInput=inp;});
+    inp.addEventListener("input",()=>{inp.className="";inp.nextElementSibling.textContent="";tDone=false;});
+    inp.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault(); if(tDone){tRandom();}else{tCheck();}}
+    });
+  });
+  const first=document.querySelector("#tBody input"); if(first)first.focus();
+}
+function tCheck(){
+  const v=tCurVerb();
+  let ok=0,tot=0;
+  document.querySelectorAll("#tBody input").forEach(inp=>{
+    tot++;
+    const canons=[inp.dataset.c]; if(inp.dataset.a)canons.push(inp.dataset.a);
+    const r=inp.value.trim()?checkAns(inp.value,canons):"no";
+    inp.className=r;
+    if(r==="ok"||r==="acc")ok++;
+    if(r!=="ok")inp.nextElementSibling.textContent=inp.dataset.c;
+    if(r==="no")addErr("Tabelle · "+v.f,inp.dataset.q,inp.dataset.c,inp.value);
+  });
+  const pick=document.getElementById("auxPick");
+  if(pick){
+    tot++;
+    const correct=(v.refl?"e":v.aux), chosen=pick.dataset.sel;
+    pick.querySelectorAll("button").forEach(b=>{
+      b.className = b.dataset.v===correct ? "ok" : (b.dataset.v===chosen?"no":"");
+    });
+    if(chosen===correct)ok++;
+    else addErr("Tabelle · "+v.f, v.f+" · Hilfsverb im Passé composé", (correct==="e"?"être":"avoir")+(v.refl?" (reflexiv)":""), chosen? (chosen==="e"?"être":"avoir"):"");
+    pcExShow(v);
+  }
+  document.getElementById("tScore").textContent=ok+" von "+tot+" richtig"+(ok===tot&&tot>0?" – parfait !":"")+" · Enter = nächstes zufälliges Verb";
+  tDone=true;
+}
+function tSolve(){
+  const v=tCurVerb();
+  document.querySelectorAll("#tBody input").forEach(inp=>{
+    inp.value=inp.dataset.c;inp.className="acc";inp.nextElementSibling.textContent="";
+  });
+  const pick=document.getElementById("auxPick");
+  if(pick){
+    const correct=(v.refl?"e":v.aux);
+    pick.dataset.sel=correct;
+    pick.querySelectorAll("button").forEach(b=>{b.className=b.dataset.v===correct?"sel":"";});
+    pcExShow(v);
+  }
+}
+function pcExShow(v){
+  const el=document.getElementById("pcEx");
+  if(el)el.textContent="Beispiel: "+joinF([v.impers?"il":"je",...frForm(v,"pc",v.impers?2:0,false,"")])+" …";
+}
+
+/* ============ AKZENT-BUTTONS ============ */
+const ACC=["à","â","é","è","ê","ë","î","ï","ô","ù","û","ç","’"];
+function buildAccents(){
+  document.querySelectorAll(".accents").forEach(box=>{
+    box.innerHTML=ACC.map(a=>"<button type='button' tabindex='-1'>"+a+"</button>").join("");
+    box.querySelectorAll("button").forEach(b=>{
+      b.addEventListener("mousedown",e=>{
+        e.preventDefault();
+        let target=box.dataset.target==="last"?lastInput:document.getElementById(box.dataset.target);
+        if(!target)return;
+        const ch=b.textContent==="’"?"'":b.textContent;
+        const st=target.selectionStart??target.value.length;
+        target.value=target.value.slice(0,st)+ch+target.value.slice(target.selectionEnd??st);
+        target.focus();target.setSelectionRange(st+1,st+1);
+        target.dispatchEvent(new Event("input"));
+      });
+    });
   });
 }
 
-function setVocabCategory(cat, btn) {
-  currentCat = cat;
-  document.querySelectorAll('.vocab-filter button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  applyFilters();
-}
-
-function filterVocab() {
-  applyFilters();
-}
-
-function applyFilters() {
-  const query = document.getElementById('vocabSearch').value.toLowerCase();
-  const filtered = vocabData.filter(item => {
-    const catMatch = currentCat === 'all' || item.cat === currentCat;
-    const searchMatch = !query || item.fr.toLowerCase().includes(query) || item.de.toLowerCase().includes(query);
-    return catMatch && searchMatch;
-  });
-  renderVocab(filtered);
-}
-
-function revealAll() {
-  document.querySelectorAll('.vocab-item').forEach(el => {
-    el.classList.add('revealed');
-    el.querySelector('.hint').textContent = '✓';
-  });
-}
-function hideAll() {
-  document.querySelectorAll('.vocab-item').forEach(el => {
-    el.classList.remove('revealed');
-    el.querySelector('.hint').textContent = 'klicken';
-  });
-}
-
-// Initial render
-renderVocab(vocabData);
-
-// Direct links to a tab, e.g. index.html#grammar (handy to share in class)
-function openTabFromHash() {
-  const name = location.hash.slice(1);
-  if (document.getElementById('tab-' + name)) switchTab(name);
-}
-window.addEventListener('hashchange', openTabFromHash);
-openTabFromHash();
+/* ============ INIT ============ */
+document.getElementById("qIn").addEventListener("keydown",e=>{if(e.key==="Enter")qCheck();});
+renderOverview(); tInit(); buildAccents(); qNext(); tabFromHash();
 </script>
-
+<script>
+/* Live-Hintergrund: ruhig wehende Tricolore (WebGL). Maus = weicher Wasserfarben-Wisch statt Wellen */
+(function(){
+  try{
+    var host=document.getElementById("vantaCanvasHost");
+    if(!host)return;
+    var cv=document.createElement("canvas");
+    cv.style.cssText="width:100%;height:100%;display:block";
+    host.appendChild(cv);
+    var gl=cv.getContext("webgl",{antialias:true})||cv.getContext("experimental-webgl");
+    if(!gl){host.style.background="linear-gradient(90deg,#13338c 0 33.34%,#f8fafd 33.34% 66.67%,#d62633 66.67% 100%)";return;}
+    var hasDeriv=!!gl.getExtension("OES_standard_derivatives");
+    var vs="attribute vec2 aP;varying vec2 vUv;void main(){vUv=aP*0.5+0.5;gl_Position=vec4(aP,0.,1.);}";
+    function makeFS(deriv){
+      return (deriv?"#extension GL_OES_standard_derivatives : enable\n":"")+
+      "precision highp float;varying vec2 vUv;uniform float uT,uM;uniform vec2 uRes,uMouse,uMV;\n"+
+      "float wH(vec2 p,float t){\n"+
+      "  float h=0.0;\n"+
+      "  h+=sin(p.x*8.0-t*0.55+sin(p.y*3.0+t*0.20)*0.8)*0.5;\n"+
+      "  h+=sin(p.x*14.0-t*0.85+p.y*4.0)*0.25;\n"+
+      "  h+=sin(p.x*23.0-t*1.25+p.y*9.0)*0.11;\n"+
+      "  h*=(0.35+0.65*p.x);\n"+
+      "  vec2 q=vec2(p.x*uRes.x/max(uRes.y,1.0),p.y);\n"+
+      "  vec2 mq=vec2(uMouse.x*uRes.x/max(uRes.y,1.0),uMouse.y);\n"+
+      "  float d=distance(q,mq);\n"+
+      "  h+=exp(-d*d*22.0)*0.35*uM;\n"+
+      "  return h;\n"+
+      "}\n"+
+      "void main(){\n"+
+      "  vec2 p=vUv;float t=uT;float e=0.004;\n"+
+      "  float h=wH(p,t);\n"+
+      "  float hx=(wH(p+vec2(e,0.0),t)-h)/e;\n"+
+      "  float hy=(wH(p+vec2(0.0,e),t)-h)/e;\n"+
+      "  vec2 q=vec2(p.x*uRes.x/max(uRes.y,1.0),p.y);\n"+
+      "  vec2 mq=vec2(uMouse.x*uRes.x/max(uRes.y,1.0),uMouse.y);\n"+
+      "  float dm=distance(q,mq);\n"+
+      "  float g=exp(-dm*dm*22.0)*uM;\n"+
+      "  float xs=p.x+h*0.022+g*uMV.x*0.12;\n"+
+      (deriv?"  float aa=max(fwidth(xs)*1.3,0.0012)":"  float aa=0.0018")+
+      "+g*(0.015+0.10*min(1.0,abs(uMV.x)*3.0));\n"+
+      "  vec3 cb=vec3(0.075,0.20,0.55);vec3 cw=vec3(0.975,0.982,0.995);vec3 cr=vec3(0.84,0.15,0.21);\n"+
+      "  vec3 col=mix(cb,cw,smoothstep(0.33333-aa,0.33333+aa,xs));\n"+
+      "  col=mix(col,cr,smoothstep(0.66667-aa,0.66667+aa,xs));\n"+
+      "  vec3 n=normalize(vec3(-hx*0.055,-hy*0.055,1.0));\n"+
+      "  vec3 l=normalize(vec3(0.35,0.5,0.8));\n"+
+      "  float diff=max(dot(n,l),0.0);\n"+
+      "  vec3 hv=normalize(l+vec3(0.0,0.0,1.0));\n"+
+      "  float spec=pow(max(dot(n,hv),0.0),60.0);\n"+
+      "  col*=0.74+0.42*diff;\n"+
+      "  col+=vec3(1.0)*spec*0.30;\n"+
+      "  gl_FragColor=vec4(col,1.0);\n"+
+      "}";
+    }
+    function sh(t,src){var x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);
+      if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x;}
+    function prog(deriv){var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));
+      gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,makeFS(deriv)));gl.linkProgram(pr);
+      if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));return pr;}
+    var pr;try{pr=prog(hasDeriv);}catch(err){pr=prog(false);}
+    gl.useProgram(pr);
+    var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    var aP=gl.getAttribLocation(pr,"aP");gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,2,gl.FLOAT,false,0,0);
+    var LT=gl.getUniformLocation(pr,"uT"),LM=gl.getUniformLocation(pr,"uM"),
+        LR=gl.getUniformLocation(pr,"uRes"),LMo=gl.getUniformLocation(pr,"uMouse"),LMV=gl.getUniformLocation(pr,"uMV");
+    var hero=document.getElementById("hero");
+    var mx=0.5,my=0.5,tx=0.5,ty=0.5,amp=0,tamp=0;
+    var vx=0,vy=0,lx=null,ly=null;
+    hero.addEventListener("mousemove",function(e){var r=hero.getBoundingClientRect();
+      var nx=(e.clientX-r.left)/Math.max(r.width,1), ny=(e.clientY-r.top)/Math.max(r.height,1);
+      if(lx!==null){vx+=((nx-lx)*60.0-vx)*0.25;vy+=((ny-ly)*60.0-vy)*0.25;}
+      lx=nx;ly=ny;tx=nx;ty=1.0-ny;tamp=1;});
+    hero.addEventListener("mouseleave",function(){tamp=0;lx=null;ly=null;});
+    function size(){var r=host.getBoundingClientRect();var dpr=Math.min(window.devicePixelRatio||1,2);
+      cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+      gl.viewport(0,0,cv.width,cv.height);}
+    size();window.addEventListener("resize",size);
+    var t0=(window.performance&&performance.now)?performance.now():Date.now();
+    function now(){return ((window.performance&&performance.now)?performance.now():Date.now());}
+    function clamp1(x){return x>1?1:(x<-1?-1:x);}
+    function draw(t){gl.uniform1f(LT,t);gl.uniform1f(LM,amp);
+      gl.uniform2f(LR,cv.width,cv.height);gl.uniform2f(LMo,mx,my);
+      gl.uniform2f(LMV,clamp1(vx*0.6),clamp1(vy*0.6));
+      gl.drawArrays(gl.TRIANGLES,0,3);}
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){vx=0;vy=0;draw(2.0);return;}
+    (function loop(){var t=(now()-t0)/1000;
+      mx+=(tx-mx)*0.07;my+=(ty-my)*0.07;amp+=(tamp-amp)*0.05;
+      vx*=0.93;vy*=0.93;
+      draw(t);requestAnimationFrame(loop);})();
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
